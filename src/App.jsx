@@ -345,33 +345,35 @@ function Cta({ onEstimate }) {
   );
 }
 
-function Footer() {
+function Footer({ onEstimate }) {
   return (
-    <>
-      <footer className="ft">
-        <div className="wrap wide">
-          <div className="ft-grid">
-            <div>
-              <img className="ft-logo" src={U + "VC-Builder-Attachment.png"} alt="VC Builder Inc" />
-              <p>Professional window installation, home remodeling, siding, dry rot repair, stucco, and painting services delivered with integrity and precision.</p>
+    <footer className="ft">
+      <div className="wrap wide">
+        <div className="ft-top">
+          <div className="ft-brand">
+            <img className="ft-logo" src={U + "VC-Builder-Attachment.png"} alt="VC Builder Inc" />
+            <p>Professional window installation, home remodeling, siding, dry rot repair, stucco, and painting services delivered with integrity and precision.</p>
+          </div>
+          <button className="btn btn-red" onClick={onEstimate}>Get a Free Estimate</button>
+        </div>
+        <div className="ft-grid">
+          <div><h4>Our Services</h4><ul className="two">{FOOT_SERVICES.map((s) => <li key={s}><a href="#services">{s}</a></li>)}</ul></div>
+          <div><h4>Quick Links</h4><ul>{FOOT_LINKS.slice(0, 5).map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}</ul></div>
+          <div className="ft-area">
+            <h4>Service Areas</h4>
+            <p>Proudly serving homeowners in Sacramento and surrounding communities.</p>
+            <div className="ft-badges">
+              <div className="ft-lic">Licensed &amp; Insured<b>CA Lic. #972224</b></div>
               <img className="vet" src={U + "image-1-3.svg"} alt="Veteran owned business" />
             </div>
-            <div><h4>OUR SERVICES</h4><ul>{FOOT_SERVICES.map((s) => <li key={s}><a href="#services">{s}</a></li>)}</ul></div>
-            <div><h4>QUICK LINKS</h4><ul>{FOOT_LINKS.map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}</ul></div>
-            <div>
-              <h4>SERVICE AREAS</h4>
-              <p>Proudly serving homeowners in Sacramento and surrounding communities.</p>
-              <p className="lic">Licensed &amp; Insured Contractor<br />#972224</p>
-            </div>
-          </div>
-          <div className="ft-bottom">
-            <span>© {new Date().getFullYear()} VC Builder. All Rights Reserved.</span>
-            <span>Website Designed by <b>Foreign Media</b></span>
           </div>
         </div>
-      </footer>
-      <div className="ft-mark" aria-hidden="true"><img src={U + "Frame-6.svg"} alt="" /></div>
-    </>
+        <div className="ft-bottom">
+          <span>© {new Date().getFullYear()} VC Builder. All Rights Reserved.</span>
+          <nav><a href="https://vcbuilderinc.com/privacy-policy/">Privacy Policy</a><span>Website Designed by Foreign Media</span></nav>
+        </div>
+      </div>
+    </footer>
   );
 }
 
@@ -439,7 +441,7 @@ function App() {
         <ReviewsFaq />
         <Cta onEstimate={openPop} />
       </main>
-      <Footer />
+      <Footer onEstimate={openPop} />
       <EstimatePopup open={pop} onClose={() => setPop(false)} />
     </>
   );
