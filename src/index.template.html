@@ -325,6 +325,20 @@ h1,h2,h3{font-family:var(--head);color:var(--ink)}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 .hdr,.hdr.solid{background:#fff;height:82px;border-bottom:1px solid #eee}.hdr-logo img{height:64px}.hdr .hdr-cta{background:#981c13;color:white;border:0;border-radius:6px}.hero{margin-top:82px;min-height:clamp(570px,48vw,790px);padding:70px max(5vw,24px);align-items:flex-start;justify-content:center;background-image:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.46) 38%,transparent 78%),url("/img/hero.webp");background-position:70% 40%;background-size:cover;color:white}.hero-copy{max-width:720px}.hero-kicker{font-size:14px;letter-spacing:.12em;font-weight:600}.hero h1{font:700 clamp(42px,4.5vw,76px)/1.08 var(--head);text-align:left;color:white;margin:22px 0}.hero-copy p{font-size:clamp(17px,1.5vw,22px);line-height:1.5;max-width:570px;color:white;margin-bottom:30px}.hero-actions{display:flex;flex-wrap:wrap;gap:16px}.hero-actions .btn{border-radius:6px;display:inline-flex;align-items:center;gap:12px}.hero-actions svg{width:18px;height:18px}.hero-secondary{background:transparent;color:white;border:1px solid white}.platform-strip{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;gap:24px 36px;padding:28px 5%;background:white;border-bottom:1px solid #eee}.platform-strip a{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;color:#222;text-decoration:none}.platform-strip img{object-fit:contain}@media(max-width:700px){.hdr,.hdr.solid{height:70px}.hero{margin-top:70px;min-height:580px;background-position:60% center;background-image:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.35)),url("/img/hero.webp")}.hero h1{font-size:42px}.platform-strip a{font-size:16px}.platform-strip img{width:24px;height:24px}}
+/* hero type refinement */
+.hero h1{font:600 clamp(44px,5vw,82px)/1.02 var(--body);letter-spacing:-.035em;max-width:940px;margin:18px 0 20px}
+.hero-copy{max-width:960px}
+.hero-copy p{font-weight:400;max-width:600px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);color:#fff;font:600 13px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:10px 14px;border-radius:999px}
+.hero-badge svg{width:15px;height:15px;color:#F5B83D}
+.hero-actions .btn{padding:14px 26px;font-weight:600;border-radius:999px}
+.hero-secondary{background:transparent!important;border:1px solid rgba(255,255,255,.85)!important;color:#fff!important}
+.hero-secondary:hover{background:#fff!important;color:#111!important}
+.hero-checks{list-style:none;display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:26px}
+.hero-checks li{display:flex;align-items:center;gap:10px;color:#fff;font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase}
+.hero-checks span{width:22px;height:22px;border-radius:50%;background:#2F6B3A;display:inline-flex;align-items:center;justify-content:center}
+.hero-checks svg{width:11px;height:11px}
+@media(max-width:700px){.hero h1{font-size:44px}.hero-checks{gap:10px 18px}.hero-checks li{font-size:12px}}
 </style>
 </head>
 <body>
