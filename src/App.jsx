@@ -221,7 +221,7 @@ function WhyBento() {
     <section className="bento-sec" aria-labelledby="why-h">
       <div className="bento">
         <div className="b-row1">
-          <div className="tile photo" style={{ backgroundImage: `url(${U}Frame-160.webp)` }}>
+          <div className="tile photo" style={{ backgroundImage: "url(/img/windows.webp)", backgroundPosition: "68% center" }}>
             <div className="cap"><h3>{WHY[0][0]}</h3><p>{WHY[0][1]}</p></div>
           </div>
           <div className="tile t-intro">
@@ -235,7 +235,7 @@ function WhyBento() {
               <span className="chip"><HouseSm />{WHY[1][0]}</span>
             </div>
           </div>
-          <div className="tile photo" style={{ backgroundImage: `url(${U}Frame-1310.webp)` }}>
+          <div className="tile photo" style={{ backgroundImage: "url(/img/estimate.webp)", backgroundPosition: "40% center" }}>
             <span className="chip" style={{ top: 22, left: 22 }}><HouseSm />Licensed &amp; Insured</span>
             <div className="cap"><h3>{WHY[2][0]}</h3><p>{WHY[2][1]}</p></div>
           </div>
@@ -257,7 +257,7 @@ function WhyBento() {
               <div><Estimate /><span>Free Estimates</span></div>
             </div>
           </div>
-          <div className="tile photo t-big" style={{ backgroundImage: `url(${U}Frame-1311.webp)` }}>
+          <div className="tile photo t-big" style={{ backgroundImage: "url(/img/exterior.webp)", backgroundPosition: "center 60%" }}>
             <span className="chip" style={{ top: 22, right: 22 }}><ShieldSm />Built to Last</span>
             <div className="inner">
               <h3>{WHY[3][0]}</h3>
