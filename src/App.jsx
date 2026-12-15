@@ -79,26 +79,24 @@ const FOOT_SERVICES = ["Window Installation", "Door Installation", "Dry Rot Repa
 const FOOT_LINKS = [["Home", "#top"], ["About Us", "#about"], ["Services", "#services"], ["Projects", "#projects"], ["Contact", "#contact"], ["Privacy Policy", "https://vcbuilderinc.com/privacy-policy/"]];
 
 /* ---------- helpers ---------- */
-function useCarousel(count, perView, auto) {
+function useLoop(count, auto) {
   const [i, setI] = useState(0);
-  const max = Math.max(0, count - perView);
+  const [jump, setJump] = useState(false);
+  const next = () => { setJump(false); setI((v) => v + 1); };
+  const prev = () => {
+    if (i === 0) { setJump(true); setI(count); requestAnimationFrame(() => requestAnimationFrame(() => { setJump(false); setI(count - 1); })); }
+    else { setJump(false); setI((v) => v - 1); }
+  };
+  const onEnd = (e) => { if (e.target !== e.currentTarget) return; if (i >= count) { setJump(true); setI(i - count); } };
+  const paused = useRef(false);
   useEffect(() => {
     if (!auto || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setI((v) => (v >= max ? 0 : v + 1)), auto);
+    const t = setInterval(() => { if (!paused.current && !document.hidden) next(); }, auto);
     return () => clearInterval(t);
-  }, [max, auto]);
-  return { i: Math.min(i, max), max, prev: () => setI((v) => Math.max(0, v - 1)), next: () => setI((v) => Math.min(max, v + 1)) };
+  }, [auto]);
+  const hover = { onMouseEnter: () => (paused.current = true), onMouseLeave: () => (paused.current = false) };
+  return { i, jump, next, prev, onEnd, hover };
 }
-function usePerView(cardW, gap, pad) {
-  const [n, setN] = useState(3);
-  useEffect(() => {
-    const f = () => setN(Math.max(1, Math.floor((window.innerWidth - pad + gap) / (cardW + gap))));
-    f(); window.addEventListener("resize", f);
-    return () => window.removeEventListener("resize", f);
-  }, [cardW, gap, pad]);
-  return n;
-}
-
 /* ---------- sections ---------- */
 function Header({ onEstimate }) {
   const [solid, setSolid] = useState(false);
@@ -147,8 +145,7 @@ function Hero({ onEstimate }) {
 }
 
 function Services() {
-  const per = usePerView(344, 16, 56);
-  const c = useCarousel(SERVICES.length, per, 3500);
+  const c = useLoop(SERVICES.length, 3500);
   const ref = useRef(null);
   const [step, setStep] = useState(360);
   useEffect(() => {
@@ -166,10 +163,10 @@ function Services() {
         <h2 className="statement">We provide professional interior and exterior services designed to improve, protect, and upgrade your home with long-lasting results.</h2>
       </div>
       <hr className="divider" />
-      <div className="carousel" ref={ref}>
-        <div className="track" style={{ transform: `translateX(-${c.i * step}px)` }}>
-          {SERVICES.map(([ic, t, d, img]) => (
-            <article className="svc-card" key={t}>
+      <div className="carousel" ref={ref} {...c.hover}>
+        <div className={`track ${c.jump ? "jump" : ""}`} style={{ transform: `translateX(-${c.i * step}px)` }} onTransitionEnd={c.onEnd}>
+          {[...SERVICES, ...SERVICES].map(([ic, t, d, img], k) => (
+            <article className="svc-card" key={k} aria-hidden={k >= SERVICES.length}>
               <div className="ph" style={{ backgroundImage: `url(${U + img})` }} />
               <span className="ic"><Icon name={ic} /></span>
               <h2>{t}</h2>
@@ -179,8 +176,8 @@ function Services() {
         </div>
       </div>
       <div className="arrows">
-        <button onClick={c.prev} disabled={c.i === 0} aria-label="Previous"><img src={U + "Vector-3.svg"} alt="" /></button>
-        <button onClick={c.next} disabled={c.i === c.max} aria-label="Next"><img src={U + "Vector-2.svg"} alt="" /></button>
+        <button onClick={c.prev} aria-label="Previous"><img src={U + "Vector-3.svg"} alt="" /></button>
+        <button onClick={c.next} aria-label="Next"><img src={U + "Vector-2.svg"} alt="" /></button>
       </div>
     </section>
   );
@@ -221,7 +218,7 @@ function WhyChoose() {
 }
 
 function Projects() {
-  const c = useCarousel(PROJECTS.length, 1, 5000);
+  const c = useLoop(PROJECTS.length, 5000);
   const ref = useRef(null);
   const [w, setW] = useState(1256);
   useEffect(() => {
@@ -236,10 +233,10 @@ function Projects() {
         <h2 className="statement">Explore completed window installations, kitchen and bathroom remodels, siding upgrades, and exterior repairs handled by VC Builder.</h2>
       </div>
       <hr className="divider" />
-      <div className="pcar" ref={ref}>
-        <div className="ptrack" style={{ transform: `translateX(-${c.i * w}px)` }}>
-          {PROJECTS.map(([t, type, d, img]) => (
-            <article className="pslide" key={t}>
+      <div className="pcar" ref={ref} {...c.hover}>
+        <div className={`ptrack ${c.jump ? "jump" : ""}`} style={{ transform: `translateX(-${c.i * w}px)` }} onTransitionEnd={c.onEnd}>
+          {[...PROJECTS, ...PROJECTS].map(([t, type, d, img], k) => (
+            <article className="pslide" key={k} aria-hidden={k >= PROJECTS.length}>
               <img src={U + img} alt={t} loading="lazy" />
               <div className="pinfo">
                 <h3>{t}</h3>
@@ -251,8 +248,8 @@ function Projects() {
         </div>
       </div>
       <div className="parrows">
-        <button onClick={c.prev} disabled={c.i === 0} aria-label="Previous project"><img src={U + "Vector-3.svg"} alt="" /></button>
-        <button onClick={c.next} disabled={c.i === c.max} aria-label="Next project"><img src={U + "Vector-2.svg"} alt="" /></button>
+        <button onClick={c.prev} aria-label="Previous project"><img src={U + "Vector-3.svg"} alt="" /></button>
+        <button onClick={c.next} aria-label="Next project"><img src={U + "Vector-2.svg"} alt="" /></button>
       </div>
     </section>
   );
@@ -261,7 +258,7 @@ function Projects() {
 function Process() {
   return (
     <section className="process">
-      <div className="wrap">
+      <div className="wrap wide">
         <h2 className="label">Process</h2>
         <h2 className="big">How We Work</h2>
         <p className="sub">We make every project clear, organized, and stress-free from consultation to final walkthrough.</p>
@@ -314,7 +311,7 @@ function ReviewsFaq() {
         </div>
       </section>
       <section className="faq">
-        <div className="wrap faq-grid">
+        <div className="wrap wide faq-grid">
           <div>
             <h2 className="label">FAQs</h2>
             <h2 className="big">Frequently Asked Questions</h2>
@@ -337,8 +334,8 @@ function ReviewsFaq() {
 function Cta({ onEstimate }) {
   return (
     <section className="cta" id="contact">
-      <div className="wrap"><h2>Start Your Home Improvement Project Today</h2></div>
-      <div className="wrap">
+      <div className="wrap wide"><h2>Start Your Home Improvement Project Today</h2></div>
+      <div className="wrap wide">
         <div className="cta-bar">
           <p>From windows and siding to full kitchen and bathroom remodeling, VC Builder delivers reliable craftsmanship you can trust.</p>
           <button className="btn btn-red" onClick={onEstimate}>Get a Free Estimate</button>
@@ -352,7 +349,7 @@ function Footer() {
   return (
     <>
       <footer className="ft">
-        <div className="wrap">
+        <div className="wrap wide">
           <div className="ft-grid">
             <div>
               <img className="ft-logo" src={U + "VC-Builder-Attachment.png"} alt="VC Builder Inc" />
