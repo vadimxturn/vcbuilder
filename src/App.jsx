@@ -190,25 +190,69 @@ function WhyChoose() {
           </div>
         </div>
       </section>
-      <hr className="sep" />
-      <section className="whyh">
-        <div className="whyh-grid">
-          <div className="whyh-label">
-            <h2>Why Homeowner choose us</h2>
-            <img src={U + "Vector-4-1.svg"} alt="" />
-          </div>
-          <div className="whyh-list">
-            {WHY.map(([t, d, img]) => (
-              <article className="whyh-card" key={t}>
-                <div className="ph" style={{ backgroundImage: `url(${U + img})` }} />
-                <div className="txt"><h2>{t}</h2><p>{d}</p></div>
-              </article>
-            ))}
-          </div>
-          <div className="spacer" />
-        </div>
-      </section>
+      <WhyBento />
     </>
+  );
+}
+
+const Arrow = () => (<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>);
+const HouseSm = () => (<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true"><path d="M2.5 7.5L8 3l5.5 4.5V13a.5.5 0 0 1-.5.5H3a.5.5 0 0 1-.5-.5z" /><path d="M6.5 13.5V10h3v3.5" /></svg>);
+const ShieldSm = () => (<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true"><path d="M8 1.8l5 1.9v4.1c0 3-2.2 5.4-5 6.4-2.8-1-5-3.4-5-6.4V3.7z" /><path d="M5.8 8l1.6 1.6L10.4 6.6" strokeLinecap="round" /></svg>);
+const Estimate = () => (<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden="true"><rect x="6" y="3.5" width="20" height="25" rx="1" /><path d="M11 3.5V6h10V3.5M10.5 12h11M10.5 16.5h11M10.5 21h6" strokeLinecap="round" /><path d="M19 22.5l2 2 4-4.5" strokeLinecap="round" /></svg>);
+
+function WhyBento() {
+  const est = () => window.dispatchEvent(new Event("open-estimate"));
+  return (
+    <section className="bento-sec" aria-labelledby="why-h">
+      <div className="bento">
+        <div className="b-row1">
+          <div className="tile photo" style={{ backgroundImage: `url(${U}Frame-160.webp)` }}>
+            <div className="cap"><h3>{WHY[0][0]}</h3><p>{WHY[0][1]}</p></div>
+          </div>
+          <div className="tile t-intro">
+            <div className="txt">
+              <span className="hand">Why Homeowner choose us</span>
+              <h2 id="why-h">Built With Care, Precision &amp; Integrity</h2>
+              <p className="tags">Windows · Remodeling · Exterior Repair</p>
+              <button className="btn" onClick={est}>Get a Free Estimate <Arrow /></button>
+            </div>
+            <div className="inset" style={{ backgroundImage: `url(${U}Frame-1309.webp)` }}>
+              <span className="chip"><HouseSm />{WHY[1][0]}</span>
+            </div>
+          </div>
+          <div className="tile photo" style={{ backgroundImage: `url(${U}Frame-1310.webp)` }}>
+            <span className="chip" style={{ top: 22, left: 22 }}><HouseSm />Licensed &amp; Insured</span>
+            <div className="cap"><h3>{WHY[2][0]}</h3><p>{WHY[2][1]}</p></div>
+          </div>
+        </div>
+        <div className="b-row2">
+          <div className="b-col">
+            <div className="tile t-brand">
+              <img className="logo" src={U + "VC-Builder-Attachment.png"} alt="VC Builder Inc" />
+              <div className="lic">
+                <b>Licensed &amp; Insured</b>
+                <span>California Contractor #972224</span>
+                <img className="vet" src={U + "image-1-3.svg"} alt="Veteran owned business" />
+              </div>
+            </div>
+            <div className="tile t-icons">
+              <div><Icon name="trust1" /><span>Licensed &amp; Insured</span></div>
+              <div><Icon name="trust2" /><span>Clear Communication</span></div>
+              <div><Icon name="trust3" /><span>Reliable Service</span></div>
+              <div><Estimate /><span>Free Estimates</span></div>
+            </div>
+          </div>
+          <div className="tile photo t-big" style={{ backgroundImage: `url(${U}Frame-1311.webp)` }}>
+            <span className="chip" style={{ top: 22, right: 22 }}><ShieldSm />Built to Last</span>
+            <div className="inner">
+              <h3>{WHY[3][0]}</h3>
+              <p>{WHY[3][1]}</p>
+              <button className="btn btn-red" onClick={est}>Get a Free Estimate <Arrow /></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -423,6 +467,11 @@ function EstimatePopup({ open, onClose }) {
 function App() {
   const [pop, setPop] = useState(false);
   const openPop = () => setPop(true);
+  useEffect(() => {
+    const f = () => setPop(true);
+    window.addEventListener("open-estimate", f);
+    return () => window.removeEventListener("open-estimate", f);
+  }, []);
   return (
     <>
       <Header onEstimate={openPop} />
