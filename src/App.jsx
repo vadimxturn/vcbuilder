@@ -224,19 +224,11 @@ function WhyBento() {
           <div className="tile photo" style={{ backgroundImage: "url(/img/windows.webp)", backgroundPosition: "68% center" }}>
             <div className="cap"><h3>{WHY[0][0]}</h3><p>{WHY[0][1]}</p></div>
           </div>
-          <div className="tile t-intro">
-            <div className="txt">
-              <span className="hand">Why Homeowner choose us</span>
-              <h2 id="why-h">Built With Care, Precision &amp; Integrity</h2>
-              <p className="tags">Windows · Remodeling · Exterior Repair</p>
-              <button className="btn" onClick={est}>Get a Free Estimate <Arrow /></button>
-            </div>
-            <div className="inset" style={{ backgroundImage: `url(${U}Frame-1309.webp)` }}>
-              <span className="chip"><HouseSm />{WHY[1][0]}</span>
-            </div>
+          <div className="tile photo b-bath" style={{ backgroundImage: `url(${U}Frame-1309.webp)` }}>
+            <div className="cap"><h3>Home Remodeling</h3></div>
           </div>
           <div className="tile photo" style={{ backgroundImage: "url(/img/estimate.webp)", backgroundPosition: "40% center" }}>
-            <span className="chip" style={{ top: 22, left: 22 }}><HouseSm />Licensed &amp; Insured</span>
+            <span className="chip" style={{ top: 22, left: 22 }}><Estimate />No Hidden Costs</span>
             <div className="cap"><h3>{WHY[2][0]}</h3><p>{WHY[2][1]}</p></div>
           </div>
         </div>
@@ -251,10 +243,10 @@ function WhyBento() {
               </div>
             </div>
             <div className="tile t-icons">
-              <div><Icon name="trust1" /><span>Licensed &amp; Insured</span></div>
-              <div><Icon name="trust2" /><span>Clear Communication</span></div>
-              <div><Icon name="trust3" /><span>Reliable Service</span></div>
-              <div><Estimate /><span>Free Estimates</span></div>
+              <div><Icon name="windows" /><span>Windows</span></div>
+              <div><Icon name="bath" /><span>Remodeling</span></div>
+              <div><Icon name="siding" /><span>Exteriors</span></div>
+              <div><Icon name="dryrot" /><span>Repairs</span></div>
             </div>
           </div>
           <div className="tile photo t-big" style={{ backgroundImage: "url(/img/exterior.webp)", backgroundPosition: "center 60%" }}>
