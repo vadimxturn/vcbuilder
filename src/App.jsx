@@ -146,15 +146,31 @@ function Hero({ onEstimate }) {
 
 function Services({ onEstimate }) {
   return (
-    <section className="services" id="services">
+    <section className="services">
       <div className="svc-imgs">
         {["Rectangle-12.webp", "Rectangle-13-2.webp", "Rectangle-14-2.webp"].map((f) => <img key={f} src={U + f} alt="Home exterior" loading="lazy" />)}
       </div>
-      <div className="svc-head">
-        <h2 className="label">Our Construction &amp; Remodeling Services</h2>
-        <h2 className="statement">We provide professional interior and exterior services designed to improve, protect, and upgrade your home with long-lasting results.</h2>
+      <div className="wrap wide about-intro" id="about">
+        <div>
+          <h2 className="label">About VC Builder</h2>
+          <h2 className="statement">Quality craftsmanship backed by honest service and clear communication.</h2>
+        </div>
+        <div className="about-copy">
+          <p>At VC Builder, we are committed to delivering professional window installation, home remodeling, siding, dry rot repair, stucco, and painting services with care and precision.</p>
+          <p>We believe every project deserves the same attention we would give our own home. From consultation to completion, we focus on transparency, reliability, and workmanship that stands the test of time.</p>
+          <p>Our goal is simple — provide dependable construction services homeowners can trust.</p>
+          <div className="about-actions">
+            <a className="btn" href="https://vcbuilderinc.com/about/">Learn More</a>
+            <span className="about-lic">Licensed &amp; Insured · CA Lic. #972224</span>
+          </div>
+        </div>
       </div>
       <hr className="divider" />
+      <div className="wrap svc-title" id="services">
+        <h2 className="label">Our Construction &amp; Remodeling Services</h2>
+        <h2 className="big">What We Do</h2>
+        <p>We provide professional interior and exterior services designed to improve, protect, and upgrade your home with long-lasting results.</p>
+      </div>
       <div className="wrap svc-grid">
         {SERVICES.map(([ic, t, d, img]) => (
           <article className="svc-card" key={t}>
@@ -323,21 +339,6 @@ function Process() {
   );
 }
 
-function About() {
-  return (
-    <section className="about" id="about">
-      <div className="about-card">
-        <h2>About VC Builder</h2>
-        <p className="lead">Quality craftsmanship backed by honest service and clear communication.</p>
-        <p>At VC Builder, we are committed to delivering professional window installation, home remodeling, siding, dry rot repair, stucco, and painting services with care and precision.</p>
-        <p>We believe every project deserves the same attention we would give our own home. From consultation to completion, we focus on transparency, reliability, and workmanship that stands the test of time.</p>
-        <p>Our goal is simple — provide dependable construction services homeowners can trust.</p>
-        <a className="btn btn-outline" href="https://vcbuilderinc.com/about/">Learn More</a>
-      </div>
-    </section>
-  );
-}
-
 function ReviewsFaq() {
   const [open, setOpen] = useState(0);
   return (
@@ -481,7 +482,6 @@ function App() {
         <WhyChoose />
         <Projects />
         <Process />
-        <About />
         <ReviewsFaq />
         <Cta onEstimate={openPop} />
       </main>

@@ -77,8 +77,14 @@ h1,h2,h3{font-family:var(--head);color:var(--ink)}
 .services{padding:96px 0 96px}
 .svc-imgs{display:flex;justify-content:center;gap:16px;margin-bottom:56px}
 .svc-imgs img{width:315px;height:240px;object-fit:cover;border-radius:var(--r-card)}
-.svc-head{max-width:1312px;margin:0 auto;padding:0 32px}
-.svc-head .statement{max-width:960px;margin-top:6px}
+.about-intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:start;scroll-margin-top:80px}
+.about-intro .statement{margin-top:6px}
+.about-copy p{font-size:17px;line-height:1.65;color:var(--ink2);margin-bottom:16px}
+.about-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:12px}
+.about-lic{font-size:14px;color:var(--ink2)}
+.svc-title{text-align:center;margin-bottom:48px;scroll-margin-top:80px}
+.svc-title h2.big{font:400 44px/1.3 var(--head);margin-top:6px}
+.svc-title p{font-size:17px;color:var(--ink2);max-width:640px;margin:10px auto 0}
 .divider{border:0;border-top:1px solid var(--line);margin:56px 0 48px}
 .svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .svc-card{background:var(--panel);border-radius:var(--r-card);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
@@ -208,14 +214,6 @@ h1,h2,h3{font-family:var(--head);color:var(--ink)}
 .step h3{font:600 20px/1.4 var(--head);margin:28px 0 6px}
 .step p{font-size:16px}
 
-/* about */
-.about{position:relative;min-height:1016px;background:url("https://vcbuilderinc.com/wp-content/uploads/2026/03/Desktop-12-1.webp") center/cover no-repeat;padding:96px 56px}
-.about-card{max-width:540px;margin-left:6px;background:rgba(40,30,25,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:var(--r-card);padding:22px 24px 26px;color:#fff}
-.about-card h2{font:400 44px/1.3 var(--head);color:#fff}
-.about-card .lead{font:400 24px/1.4 var(--head);margin:6px 0 20px}
-.about-card p{font-size:14px;line-height:1.6;margin-bottom:16px;color:#f3f3f3}
-.about-card .btn{margin-top:6px}
-
 /* reviews + faq */
 .reviews{padding:96px 0 40px;text-align:center}
 .reviews h2.big{font:400 44px/1.4 var(--head);margin-top:6px}
@@ -289,7 +287,7 @@ h1,h2,h3{font-family:var(--head);color:var(--ink)}
 @media (max-width:1100px){
   .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .svc-cta{grid-column:span 2}
-  .statement,.process h2.big,.reviews h2.big,.faq h2.big,.about-card h2{font-size:36px}
+  .statement,.process h2.big,.reviews h2.big,.faq h2.big{font-size:36px}
   .cta h2{font-size:72px}
 }
 @media (max-width:860px){
@@ -300,6 +298,8 @@ h1,h2,h3{font-family:var(--head);color:var(--ink)}
   .statement,.process h2.big,.reviews h2.big,.faq h2.big{font-size:28px}
   .pcar{margin-left:16px}
   .svc-grid{grid-template-columns:1fr}
+  .about-intro{grid-template-columns:1fr;gap:24px}
+  .svc-title h2.big{font-size:32px}
   .svc-cta{grid-column:auto;padding:28px}
   .svc-cta h3{font-size:28px}
   .faq h2.big{white-space:normal}
@@ -308,9 +308,6 @@ h1,h2,h3{font-family:var(--head);color:var(--ink)}
   .pslide{flex-basis:calc(100vw - 32px);height:540px}
   .steps,.faq-grid,.ft-grid{grid-template-columns:1fr}
   .steps::before{display:none}
-  .about{padding:64px 16px;min-height:760px}
-  .about-card{margin:0}
-  .about-card h2{font-size:32px}
   .cta{min-height:720px;padding-top:80px}
   .cta h2{font-size:48px}
   .cta-bar{flex-direction:column;align-items:flex-start}
