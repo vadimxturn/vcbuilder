@@ -43,8 +43,8 @@ const SERVICES = [
   ["siding", "Siding & Stucco", "Durable exterior solutions that protect your home while enhancing its appearance.", "Siding-Stock-Photo-scaled.jpeg"],
   ["kitchen", "Kitchen Remodeling", "Functional and modern upgrades tailored to your space, style, and needs.", "Kitchen-Image-2-scaled.jpeg"],
   ["bath", "Bathroom Remodeling", "Complete renovations including shower glass installation and updated finishes.", "Rectangle-13-5.webp"],
-  ["paint", "Interior & Exterior Painting", "Clean, professional painting services that refresh and protect your property.", "Frame-1317-1.webp"],
-  ["shower", "Shower Glass Door Installation", "Custom shower glass door installation designed for precision fit, clean finishes, and a modern bathroom upgrade.", "Rectangle-13-6-1.webp"],
+  ["paint", "Interior & Exterior Painting", "Clean, professional painting services that refresh and protect your property.", "/img/painting.webp"],
+  ["shower", "Shower Glass Door Installation", "Custom shower glass door installation designed for precision fit, clean finishes, and a modern bathroom upgrade.", "/img/shower-glass.webp"],
 ];
 
 const WHY = [
@@ -155,7 +155,7 @@ function Services({ onEstimate }) {
       <div className="wrap svc-grid">
         {SERVICES.map(([ic, t, d, img]) => (
           <article className="svc-card" key={t}>
-            <div className="ph" style={{ backgroundImage: `url(${U + img})` }} />
+            <div className="ph" style={{ backgroundImage: `url(${img.startsWith("/") ? img : U + img})` }} />
             <div className="body">
               <span className="ic"><Icon name={ic} /></span>
               <h2>{t}</h2>
