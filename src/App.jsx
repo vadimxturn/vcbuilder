@@ -144,15 +144,7 @@ function Hero({ onEstimate }) {
   );
 }
 
-function Services() {
-  const c = useLoop(SERVICES.length, 3500);
-  const ref = useRef(null);
-  const [step, setStep] = useState(360);
-  useEffect(() => {
-    const f = () => { const el = ref.current?.querySelector(".svc-card"); if (el) setStep(el.offsetWidth + 16); };
-    f(); window.addEventListener("resize", f);
-    return () => window.removeEventListener("resize", f);
-  }, []);
+function Services({ onEstimate }) {
   return (
     <section className="services" id="services">
       <div className="svc-imgs">
@@ -163,21 +155,24 @@ function Services() {
         <h2 className="statement">We provide professional interior and exterior services designed to improve, protect, and upgrade your home with long-lasting results.</h2>
       </div>
       <hr className="divider" />
-      <div className="carousel" ref={ref} {...c.hover}>
-        <div className={`track ${c.jump ? "jump" : ""}`} style={{ transform: `translateX(-${c.i * step}px)` }} onTransitionEnd={c.onEnd}>
-          {[...SERVICES, ...SERVICES].map(([ic, t, d, img], k) => (
-            <article className="svc-card" key={k} aria-hidden={k >= SERVICES.length}>
-              <div className="ph" style={{ backgroundImage: `url(${U + img})` }} />
+      <div className="wrap svc-grid">
+        {SERVICES.map(([ic, t, d, img]) => (
+          <article className="svc-card" key={t}>
+            <div className="ph" style={{ backgroundImage: `url(${U + img})` }} />
+            <div className="body">
               <span className="ic"><Icon name={ic} /></span>
               <h2>{t}</h2>
               <p>{d}</p>
-            </article>
-          ))}
+            </div>
+          </article>
+        ))}
+        <div className="svc-cta">
+          <div>
+            <h3>Not sure where to start with your project?</h3>
+            <p>Tell us what you have in mind and we’ll give you a clear, no-obligation estimate.</p>
+          </div>
+          <button className="btn btn-red" onClick={onEstimate}>Get a Free Estimate</button>
         </div>
-      </div>
-      <div className="arrows">
-        <button onClick={c.prev} aria-label="Previous"><img src={U + "Vector-3.svg"} alt="" /></button>
-        <button onClick={c.next} aria-label="Next"><img src={U + "Vector-2.svg"} alt="" /></button>
       </div>
     </section>
   );
@@ -433,7 +428,7 @@ function App() {
       <Header onEstimate={openPop} />
       <main>
         <Hero onEstimate={openPop} />
-        <Services />
+        <Services onEstimate={openPop} />
         <WhyChoose />
         <Projects />
         <Process />
