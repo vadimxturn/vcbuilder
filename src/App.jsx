@@ -147,15 +147,14 @@ function Hero({ onEstimate }) {
 function Services({ onEstimate }) {
   return (
     <section className="services">
-      <div className="svc-imgs">
-        {["Rectangle-12.webp", "Rectangle-13-2.webp", "Rectangle-14-2.webp"].map((f) => <img key={f} src={U + f} alt="Home exterior" loading="lazy" />)}
-      </div>
       <div className="wrap wide about-intro" id="about">
-        <div>
-          <h2 className="label">About VC Builder</h2>
-          <h2 className="statement">Quality craftsmanship backed by honest service and clear communication.</h2>
+        <div className="about-media">
+          <img src={U + "Rectangle-13-2.webp"} alt="Home exterior by VC Builder" loading="lazy" />
+          <div className="about-badge"><b>Licensed &amp; Insured</b>CA Contractor #972224</div>
         </div>
         <div className="about-copy">
+          <h2 className="label">About VC Builder</h2>
+          <h2 className="statement">Quality craftsmanship backed by honest service and clear communication.</h2>
           <p>At VC Builder, we are committed to delivering professional window installation, home remodeling, siding, dry rot repair, stucco, and painting services with care and precision.</p>
           <p>We believe every project deserves the same attention we would give our own home. From consultation to completion, we focus on transparency, reliability, and workmanship that stands the test of time.</p>
           <p>Our goal is simple — provide dependable construction services homeowners can trust.</p>

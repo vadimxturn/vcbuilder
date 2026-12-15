@@ -74,11 +74,13 @@ h1,h2,h3{font-family:var(--head);color:var(--ink)}
 .trust-item p{font-size:16px;line-height:1.56}
 
 /* services */
-.services{padding:96px 0 96px}
-.svc-imgs{display:flex;justify-content:center;gap:16px;margin-bottom:56px}
-.svc-imgs img{width:315px;height:240px;object-fit:cover;border-radius:var(--r-card)}
-.about-intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:start;scroll-margin-top:80px}
-.about-intro .statement{margin-top:6px}
+.services{padding:112px 0 96px}
+.about-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center;scroll-margin-top:80px}
+.about-media{position:relative}
+.about-media img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:var(--r-card)}
+.about-badge{position:absolute;left:24px;bottom:24px;background:#fff;border-left:3px solid var(--red);border-radius:var(--r-btn);padding:14px 18px;font-size:14px;color:var(--ink2);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.about-badge b{display:block;font:600 17px/1.3 var(--head);color:var(--ink)}
+.about-intro .statement{font-size:40px;line-height:1.25;margin:8px 0 22px}
 .about-copy p{font-size:17px;line-height:1.65;color:var(--ink2);margin-bottom:16px}
 .about-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:12px}
 .about-lic{font-size:14px;color:var(--ink2)}
@@ -294,11 +296,11 @@ h1,h2,h3{font-family:var(--head);color:var(--ink)}
   .hero{min-height:820px;padding-top:90px}
   .hero h1{font-size:36px}
   .trust{position:relative;left:auto;right:auto;bottom:auto;margin:auto 0 16px;grid-template-columns:1fr;gap:20px;width:100%}
-  .svc-imgs img{width:31%;height:160px}
   .statement,.process h2.big,.reviews h2.big,.faq h2.big{font-size:28px}
   .pcar{margin-left:16px}
   .svc-grid{grid-template-columns:1fr}
-  .about-intro{grid-template-columns:1fr;gap:24px}
+  .about-intro{grid-template-columns:1fr;gap:28px}
+  .about-intro .statement{font-size:30px}
   .svc-title h2.big{font-size:32px}
   .svc-cta{grid-column:auto;padding:28px}
   .svc-cta h3{font-size:28px}
