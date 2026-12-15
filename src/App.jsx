@@ -1,171 +1,258 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-document.documentElement.classList.add("js");
 
-const IMG = "https://vcbuilderinc.com/wp-content/uploads/2026/03/";
-const PHONE = "(916) 647-3128";
-const TEL = "tel:+19166473128";
+const U = "https://vcbuilderinc.com/wp-content/uploads/2026/03/";
+
+/* ---------- icons (copied from the live site) ---------- */
+const ICONS = {
+  kitchen: "0 0 32 32#M31.3 5.9H20C19.6 5.9 19.3 6.2 19.3 6.6V16.7H0.6C0.3 16.7 0 17.0 0 17.4V29.9C0 30.3 0.3 30.6 0.6 30.6H31.3C31.6 30.6 32 30.3 32 29.9V6.6C32 6.2 31.6 5.9 31.3 5.9ZM30.6 7.3V14.9H20.6V7.3H30.6ZM13.8 26.4H19.3V29.2H13.8V26.4ZM19.3 25.0H13.8V22.2H19.3V25.0ZM19.3 20.9H13.8V18.1H19.3V20.9ZM1.3 18.1H12.4V29.2H1.3V18.1ZM20.6 29.2V16.3H30.6V29.2H20.6Z|M10.4 22.2H3.4C3.0 22.2 2.7 22.5 2.7 22.9V27.1C2.7 27.5 3.0 27.8 3.4 27.8H10.4C10.8 27.8 11.1 27.5 11.1 27.1V22.9C11.1 22.5 10.8 22.2 10.4 22.2ZM9.7 26.5H4.1V23.6H9.7V26.5Z|M10.4 5.7V2.0C10.4 1.6 10.0 1.3 9.7 1.3H4.1C3.7 1.3 3.4 1.6 3.4 2.0V5.7L0.3 8.7C0.1 8.9 0.1 9.2 0.2 9.5C0.3 9.7 0.5 9.9 0.8 9.9H13.0C13.2 9.9 13.5 9.7 13.6 9.5C13.7 9.2 13.6 8.9 13.4 8.7L10.4 5.7ZM9.0 2.7V5.4H4.8V2.7H9.0ZM2.5 8.5L4.4 6.7H9.4L11.3 8.5H2.5Z|M10.4 19.5H8.9C8.5 19.5 8.2 19.8 8.2 20.1C8.2 20.5 8.5 20.8 8.9 20.8H10.4C10.8 20.8 11.1 20.5 11.1 20.1C11.1 19.8 10.8 19.5 10.4 19.5Z|M22.7 10.5C22.3 10.5 22.0 10.8 22.0 11.1V11.8C22.0 12.1 22.3 12.5 22.7 12.5C23.1 12.5 23.4 12.1 23.4 11.8V11.1C23.4 10.8 23.1 10.5 22.7 10.5Z|M22.7 18.7C22.3 18.7 22.0 19.0 22.0 19.4V20.0C22.0 20.4 22.3 20.7 22.7 20.7C23.1 20.7 23.4 20.4 23.4 20.0V19.4C23.4 19.0 23.1 18.7 22.7 18.7Z|M6.1 20.8C6.5 20.8 6.8 20.5 6.8 20.1C6.8 19.8 6.5 19.5 6.1 19.5C5.8 19.5 5.5 19.8 5.5 20.1C5.5 20.5 5.8 20.8 6.1 20.8Z|M3.4 20.8C3.8 20.8 4.1 20.5 4.1 20.1C4.1 19.8 3.8 19.5 3.4 19.5C3.0 19.5 2.7 19.8 2.7 20.1C2.7 20.5 3.0 20.8 3.4 20.8Z",
+  bath: "0 0 32 32#M16.0 20.4H14.1C12.7 20.4 11.5 19.3 11.5 17.9V15.9C11.5 14.5 12.7 13.4 14.1 13.4H16.0C16.9 13.4 16.9 14.7 16.0 14.7H14.1C13.4 14.7 12.9 15.3 12.9 15.9V17.9C12.9 18.5 13.4 19.1 14.1 19.1H16.0C16.9 19.1 16.9 20.4 16.0 20.4Z|M31.8 20.3C31.3 19.5 30.3 19.1 29.4 19.1C28.9 19.1 28.5 19.2 28.1 19.4V0.6C28.1 -0.2 26.8 -0.2 26.8 0.6V20.6C26.1 21.3 24.9 21.3 24.3 20.5V0.6C24.3 -0.2 23.0 -0.2 23.0 0.6V19.3C22.6 19.2 22.2 19.1 21.7 19.1C21.3 19.1 20.9 19.2 20.5 19.4V0.6C20.5 -0.2 19.2 -0.2 19.1 0.6V20.9C19.1 21.2 19.3 21.4 19.6 21.5C19.9 21.6 20.3 21.5 20.4 21.2C20.7 20.7 21.2 20.5 21.7 20.5C22.2 20.4 22.7 20.6 23.0 21.0C23.0 21.1 23.1 21.3 23.2 21.3C24.4 22.9 26.9 22.9 28.0 21.3C28.0 21.3 28.0 21.2 28.0 21.2C28.0 21.2 28.1 21.2 28.1 21.2C28.4 20.7 28.8 20.5 29.4 20.5C29.9 20.4 30.4 20.7 30.7 21.1C30.9 21.4 31.4 21.5 31.7 21.3C32.0 21.1 32.0 20.6 31.8 20.3Z|M31.3 0H0.6C0.3 0 0 0.3 0 0.6V31.3C0 31.6 0.3 31.9 0.6 31.9H31.3C31.6 31.9 31.9 31.6 31.9 31.3V0.6C31.9 0.3 31.6 0 31.3 0ZM1.3 18.5H3.8V19.8C3.9 20.7 5.2 20.7 5.2 19.8V16C5.2 15.0 3.9 15.0 3.8 16V17.2H1.3V5.1H4.2L6.1 7.0C5.5 8.0 5.6 9.3 6.5 10.1L7.8 11.4C8.1 11.7 8.6 11.7 8.8 11.4L11.5 8.7C11.8 8.5 11.8 8.0 11.5 7.8L10.2 6.4C9.7 5.9 9.0 5.7 8.3 5.7C7.9 5.7 7.4 5.8 7.0 6.0L5.0 4.0C4.9 3.8 4.7 3.8 4.5 3.8H1.3V1.3H15.3V30.6H1.3V18.5ZM8.3 7.0C8.7 7.0 9.0 7.2 9.2 7.4L10.0 8.3L8.3 10.0L7.5 9.1C6.7 8.4 7.3 7.0 8.3 7.0ZM30.6 30.6H16.7V1.3H30.6V30.6Z",
+  paint: "0 0 32 32#M13.8 24.4V17.3H9.3V24.4C9.3 24.8 7.9 24.8 7.9 24.4V16.6C7.9 16.2 8.2 15.9 8.6 15.9H14.5C14.8 15.9 15.1 16.2 15.1 16.6V24.4C15.1 24.8 13.8 24.8 13.8 24.4Z|M23.2 22.4H17.6C17.2 22.4 16.9 22.1 16.9 21.7V16.6C16.9 16.2 17.2 15.9 17.6 15.9H23.2C23.6 15.9 23.9 16.2 23.9 16.6V21.7C23.9 22.1 23.6 22.4 23.2 22.4ZM18.3 21.1H22.5V17.3H18.3V21.1Z|M18.8 13.2H13.1C12.7 13.2 12.4 12.9 12.4 12.5C12.4 12.1 12.7 11.8 13.1 11.8H18.8C19.2 11.8 19.5 12.1 19.5 12.5C19.5 12.9 19.2 13.2 18.8 13.2Z|M27.9 16.1C28.0 16.2 28.2 16.3 28.3 16.3C28.5 16.3 28.7 16.2 28.9 16.0L31.1 13.4C31.2 13.3 31.3 13.1 31.3 12.9C31.3 12.7 31.2 12.5 31.0 12.4L27.1 9.1V3.2C27.1 2.8 26.8 2.5 26.4 2.5H22.9C22.5 2.5 22.2 2.8 22.2 3.2V5.0L16.4 0.1C16.1 -0.0 15.8 -0.0 15.5 0.1L0.9 12.4C0.7 12.5 0.6 12.7 0.6 12.9C0.6 13.1 0.7 13.3 0.8 13.4L3.0 16.0C3.3 16.3 3.7 16.4 4.0 16.1L4.8 15.5V27.4H4.6C3.5 27.4 2.6 28.4 2.6 29.5V31.3C2.6 31.6 2.9 32 3.3 32H28.6C29.0 32 29.3 31.6 29.3 31.3V29.5C29.3 28.4 28.4 27.4 27.3 27.4H27.1V15.5L27.9 16.1ZM23.6 3.9H25.7V8.0L23.6 6.2V3.9ZM3.6 14.6L2.3 13.0L16 1.5L29.6 13.0L28.3 14.6L16.4 4.7C16.3 4.5 16.1 4.5 16 4.5C15.8 4.5 15.6 4.5 15.5 4.7L3.6 14.6ZM6.2 25.7H17.2V27.4H6.2V25.7ZM27.9 29.5V30.6H4.0V29.5C4.0 29.1 4.3 28.8 4.6 28.8H27.3C27.6 28.8 27.9 29.1 27.9 29.5ZM25.7 27.4H18.6V25.0C18.6 24.6 18.3 24.3 17.9 24.3H6.2V14.3L16 6.1L25.7 14.3V27.4Z",
+  shower: "0 0 32 32#M23.5 15.9C23.1 15.9 22.8 15.6 22.8 15.3V13.1C22.8 12.8 23.1 12.5 23.5 12.5C23.9 12.5 24.2 12.8 24.2 13.1V15.3C24.2 15.6 23.9 15.9 23.5 15.9Z|M11.7 12.5C11.3 12.5 11.0 12.2 11.0 11.8V10.3C11.0 9.9 11.3 9.6 11.7 9.6C12.0 9.6 12.3 9.9 12.3 10.3V11.8C12.3 12.2 12.0 12.5 11.7 12.5Z|M11.7 16.8C11.3 16.8 11.0 16.5 11.0 16.1V14.6C11.0 14.2 11.3 13.9 11.7 13.9C12.0 13.9 12.3 14.2 12.3 14.6V16.1C12.3 16.5 12.0 16.8 11.7 16.8Z|M14.4 10.3C14.1 10.3 13.8 10.0 13.8 9.6V8.1C13.8 7.7 14.1 7.4 14.4 7.4C14.8 7.4 15.1 7.7 15.1 8.1V9.6C15.1 10.0 14.8 10.3 14.4 10.3Z|M14.4 14.6C14.1 14.6 13.8 14.3 13.8 14.0V12.5C13.8 12.1 14.1 11.8 14.4 11.8C14.8 11.8 15.1 12.1 15.1 12.5V14.0C15.1 14.3 14.8 14.6 14.4 14.6Z|M14.4 19.0C14.1 19.0 13.8 18.7 13.8 18.3V16.8C13.8 16.4 14.1 16.1 14.4 16.1C14.8 16.1 15.1 16.4 15.1 16.8V18.3C15.1 18.7 14.8 19.0 14.4 19.0Z|M28.5 27.1H27.9V0.6C27.9 0.3 27.6 0 27.3 0H4.6C4.3 0 4.0 0.3 4.0 0.6V27.1H3.4C3.0 27.1 2.7 27.4 2.7 27.8V31.3C2.7 31.6 3.0 32 3.4 32H28.5C28.9 32 29.2 31.6 29.2 31.3V27.8C29.2 27.4 28.9 27.1 28.5 27.1ZM21.5 1.3H26.6V27.1H21.5V1.3ZM5.3 12.0H6.0C7.2 12.0 8.1 11.1 8.1 9.9V5.2C8.1 4.6 8.6 4.1 9.2 4.1C9.4 4.1 9.6 4.1 9.7 4.2C9.2 5.2 9.3 6.6 10.2 7.4L10.7 7.9C10.8 8.1 11.0 8.1 11.2 8.1C11.4 8.1 11.6 8.1 11.7 7.9L14.5 5.1C14.8 4.8 14.8 4.4 14.5 4.1L14.0 3.6C13.1 2.7 11.8 2.6 10.7 3.2C10.3 2.9 9.8 2.7 9.2 2.7C7.8 2.7 6.7 3.8 6.7 5.2V9.9C6.7 10.3 6.4 10.6 6.0 10.6H5.3V1.3H20.1V27.1H5.3V12.0ZM13.0 4.6L13.1 4.6L11.2 6.5L11.2 6.5C10.6 5.9 10.6 5.1 11.2 4.6C11.7 4.1 12.5 4.1 13.0 4.6ZM27.8 30.6H4.1V28.5H27.8V30.6Z",
+  windows: "0 0 32 32#M15.3 6.5H16.6V28.5H15.3V6.5Z|M19.7 15.6C19.5 15.6 19.4 15.5 19.2 15.4C19.0 15.1 19.0 14.7 19.2 14.4L21.9 11.8C22.2 11.5 22.6 11.5 22.9 11.8C23.1 12.0 23.1 12.5 22.9 12.7L20.2 15.4C20.1 15.5 19.9 15.6 19.7 15.6Z|M10.6 21.3C10.5 21.3 10.3 21.3 10.1 21.1C9.9 20.9 9.9 20.4 10.1 20.2L12.4 17.9C12.7 17.6 13.1 17.6 13.4 17.9C13.6 18.2 13.6 18.6 13.4 18.9L11.1 21.1C11.0 21.3 10.8 21.3 10.6 21.3Z|M19.0 21.4C18.9 21.4 18.7 21.3 18.6 21.2C18.3 20.9 18.3 20.5 18.6 20.2L22.3 16.5C22.6 16.2 23.0 16.2 23.3 16.5C23.5 16.7 23.5 17.2 23.3 17.4L19.5 21.2C19.4 21.3 19.2 21.4 19.0 21.4Z|M9.2 17.0C9.0 17.0 8.9 17.0 8.7 16.8C8.5 16.6 8.5 16.1 8.7 15.9L12.5 12.1C12.7 11.9 13.2 11.9 13.4 12.1C13.7 12.4 13.7 12.8 13.4 13.1L9.7 16.8C9.6 17.0 9.4 17.0 9.2 17.0Z|M31.3 0H0.6C0.3 0 0 0.3 0 0.6V31.3C0 31.6 0.3 32 0.6 32H31.3C31.6 32 32 31.6 32 31.3V0.6C32 0.3 31.6 0 31.3 0ZM1.3 1.3H30.6V2.7H1.3V1.3ZM3.7 7.1C4.6 7.1 5.4 6.8 6.1 6.3V9.4C6.1 11.2 5.3 12.8 4.0 13.9H1.3V6.3C2.0 6.8 2.8 7.1 3.7 7.1ZM1.4 4.1H6.0C5.7 5.1 4.8 5.8 3.7 5.8C2.6 5.8 1.7 5.1 1.4 4.1ZM1.3 16.6V15.3H4.1C4.5 15.3 4.8 15.6 4.8 16C4.8 16.3 4.5 16.6 4.1 16.6H1.3ZM1.3 18.0H1.9C3.1 19.4 3.7 21.1 3.7 22.9C3.7 23.2 4.0 23.5 4.4 23.5C4.8 23.5 5.1 23.2 5.1 22.9C5.1 21.1 4.6 19.4 3.7 18.0H4.1C4.2 18.0 4.3 18.0 4.4 18.0C6.1 19.3 7.2 21.3 7.2 23.4V27.8H1.3V18.0ZM5.7 17.3C6.0 16.9 6.2 16.5 6.2 16C6.2 15.3 5.9 14.8 5.5 14.4C6.7 13.1 7.4 11.3 7.4 9.4V6.3C8.1 6.8 8.9 7.1 9.8 7.1C11.1 7.1 12.2 6.5 12.9 5.5C13.6 6.5 14.7 7.1 16 7.1C17.2 7.1 18.3 6.5 19.0 5.5C19.7 6.5 20.8 7.1 22.1 7.1C23.0 7.1 23.8 6.8 24.5 6.3V9.4C24.5 11.3 25.2 13.1 26.4 14.4C26.0 14.8 25.7 15.3 25.7 16C25.7 16.5 25.9 16.9 26.2 17.3C24.4 18.8 23.4 21.0 23.4 23.4V27.8H8.5V23.4C8.5 21.0 7.5 18.8 5.7 17.3ZM7.6 4.1H12.1C11.8 5.1 10.9 5.8 9.8 5.8C8.8 5.8 7.8 5.1 7.6 4.1ZM13.7 4.1H18.2C17.9 5.1 17.0 5.8 16 5.8C14.9 5.8 14.0 5.1 13.7 4.1ZM19.8 4.1H24.3C24.1 5.1 23.1 5.8 22.1 5.8C21.0 5.8 20.1 5.1 19.8 4.1ZM30.6 16.6H27.8C27.4 16.6 27.1 16.3 27.1 16C27.1 15.6 27.4 15.3 27.8 15.3H30.6V16.6ZM24.7 23.4C24.7 21.3 25.8 19.3 27.5 18.0C27.6 18.0 27.7 18.0 27.8 18.0H28.2C27.3 19.4 26.8 21.1 26.8 22.9C26.8 23.2 27.1 23.5 27.5 23.5C27.9 23.5 28.2 23.2 28.2 22.9C28.2 21.1 28.8 19.4 30.0 18.0H30.6V27.8H24.7V23.4ZM27.9 13.9C26.6 12.8 25.8 11.2 25.8 9.4V6.3C26.5 6.8 27.3 7.1 28.2 7.1C29.1 7.1 29.9 6.8 30.6 6.3V13.9H27.9ZM28.2 5.8C27.1 5.8 26.2 5.1 25.9 4.1H30.5C30.2 5.1 29.3 5.8 28.2 5.8ZM30.6 30.6H1.3V29.2H30.6V30.6Z",
+  dryrot: "0 0 32 32#M31.3 19.1H24.3V14.7H31.3C31.6 14.7 31.9 14.4 31.9 14.0C31.9 13.7 31.6 13.3 31.3 13.3H24.3V10.9L28.0 6.3C28.2 6.1 28.2 5.7 28.0 5.5L24.2 0.2C23.9 -0.0 23.3 -0.0 23.1 0.2L19.2 5.5C19.0 5.7 19.0 6.1 19.2 6.3L22.9 10.9V13.3C19.4 13.3 12.5 13.3 9.0 13.3V10.9L12.7 6.3C12.9 6.1 12.9 5.7 12.7 5.5L8.9 0.2C8.6 -0.0 8.0 -0.0 7.7 0.2L3.9 5.5C3.7 5.7 3.7 6.1 3.9 6.3L7.6 10.9V13.3H0.6C0.3 13.3 0.0 13.7 0.0 14.0C0.0 14.4 0.3 14.7 0.6 14.7H7.6V19.1H0.6C0.3 19.1 0.0 19.4 0.0 19.8C0.0 20.2 0.3 20.5 0.6 20.5H7.6V31.3C7.6 31.6 7.9 31.9 8.3 31.9C8.7 31.9 9.0 31.6 9.0 31.3V20.5H22.9V23.6C22.9 24.0 23.2 24.3 23.6 24.3C24.0 24.3 24.3 24.0 24.3 23.6V20.5H31.3C32.2 20.4 32.2 19.1 31.3 19.1ZM23.6 1.8L26.6 5.9L23.6 9.6L20.6 5.9L23.6 1.8ZM8.3 1.8L11.3 5.9L8.3 9.6L5.3 5.9L8.3 1.8ZM16.0 19.1H9.0V14.7H22.9V19.1H16.0Z|M31.3 0.0C23.6 0.0 8.3 -0.0 0.6 0.0C0.3 0.0 0.0 0.3 0.0 0.6V31.3C0.0 31.6 0.3 31.9 0.6 31.9H16.0C16.3 31.9 16.6 31.6 16.6 31.3V28.1H28.4C30.4 28.1 31.9 26.5 31.9 24.6V0.6C31.9 0.3 31.6 0.0 31.3 0.0ZM25.6 26.7C25.6 26.7 15.9 26.7 15.9 26.7H15.0C13.7 26.8 12.7 25.6 12.8 24.3H24.9C24.8 25.2 25.1 26.1 25.6 26.7ZM15.3 30.6H1.3V1.3H15.3V22.9H12.3C12.0 22.9 11.7 23.1 11.6 23.4C10.8 25.8 12.7 28.3 15.3 28.1V30.6ZM28.4 26.7C26.9 26.8 25.8 25.2 26.4 23.8C26.5 23.4 26.2 22.9 25.7 22.9H16.6V1.3H30.6V24.6C30.6 25.8 29.6 26.7 28.4 26.7Z",
+  siding: "0 0 32 32#M18.3 31.3C18.4 32.2 19.7 32.2 19.7 31.3V23.9H24.5V31.3C24.5 31.6 24.8 32 25.1 32C25.5 32 25.8 31.6 25.8 31.3V16.6H31.3C31.6 16.6 32 16.3 32 16C32 15.6 31.6 15.3 31.3 15.3H25.8V0.6C25.8 0.3 25.5 0 25.1 0C24.8 0 24.5 0.3 24.5 0.6V8.0H19.7V0.6C19.7 0.3 19.4 0 19.0 0C18.6 0 18.3 0.3 18.3 0.6V15.3H13.6V0.6C13.6 0.3 13.3 0 12.9 0C12.5 0 12.2 0.3 12.2 0.6V8.0H7.5V0.6C7.4 -0.2 6.1 -0.2 6.1 0.6C6.1 4.3 6.1 11.7 6.1 15.3H0.6C0.3 15.3 0 15.6 0 16C0 16.3 0.3 16.6 0.6 16.6H6.1C6.1 20.2 6.1 27.6 6.1 31.3C6.1 31.6 6.4 32 6.8 32C7.1 32 7.5 31.6 7.5 31.3V23.9H12.2V31.3C12.2 31.6 12.5 32 12.9 32C13.3 32 13.6 31.6 13.6 31.3V16.6H18.3V31.3ZM7.5 22.5V9.4H12.2V22.5H7.5ZM24.5 9.4V22.5H19.7C19.7 19.2 19.7 12.7 19.7 9.4H24.5Z|M0 31.3V0.6C0 0.3 0.3 0 0.6 0H31.3C31.6 0 32 0.3 32 0.6V31.3C32 31.6 31.6 32 31.3 32H0.6C0.3 32 0 31.6 0 31.3ZM1.3 1.3V30.6H30.6V1.3H1.3Z",
+  trust1: "0 0 32 32#M29.5 19.4V2.8C29.5 2.5 29.2 2.2 28.8 2.2H11.3C11.0 2.2 10.7 2.5 10.7 2.8V4.7H8.8C8.5 4.7 8.2 5.0 8.2 5.3V10.8L3.3 5.9C2.5 5.1 1.3 5.1 0.5 5.9C0.2 6.3 0 6.8 0 7.3C0 7.8 0.2 8.3 0.5 8.7L1.6 9.7L1.0 10.2C0.3 11.0 0.3 12.2 1.0 12.9L5.1 17.0C5.3 17.1 5.4 17.2 5.6 17.2C5.7 17.2 5.9 17.1 6.0 17.0C6.3 16.8 6.3 16.4 6.0 16.1L1.9 12.0C1.8 11.9 1.7 11.7 1.7 11.6C1.7 11.4 1.8 11.3 1.9 11.1L2.5 10.6L8.2 16.3V22.8C8.2 23.0 8.3 23.1 8.4 23.3L13.4 28.3C13.5 28.4 13.7 28.5 13.8 28.5H22.8C23.8 29.2 25.0 29.7 26.3 29.7C29.4 29.7 32 27.2 32 24.1C32 22.1 31.0 20.4 29.5 19.4ZM12 3.5H28.2V18.8C27.8 18.6 27.4 18.5 27 18.5V5.3C27 5.0 26.7 4.7 26.3 4.7H12V3.5ZM1.4 7.8C1.3 7.6 1.2 7.5 1.2 7.3C1.2 7.1 1.3 6.9 1.4 6.8C1.7 6.5 2.1 6.5 2.4 6.8L3.4 7.8L2.5 8.8L1.4 7.8ZM3.3 9.7L4.3 8.7L13.8 18.2L14.5 19.8L12.8 19.2L3.3 9.7ZM14.1 27.2L14.1 27.2V23.2C14.1 22.9 13.8 22.6 13.5 22.6H9.5L9.5 22.6V17.6L12.0 20.1C12.1 20.2 12.1 20.2 12.2 20.3L15.3 21.5C15.4 21.6 15.5 21.6 15.6 21.6C15.7 21.6 15.9 21.5 16.0 21.4C16.2 21.2 16.2 21 16.2 20.7L14.9 17.6C14.9 17.5 14.8 17.4 14.8 17.4L9.5 12.1V6H25.7V18.5C22.9 18.8 20.7 21.2 20.7 24.1C20.7 25.2 21.1 26.3 21.7 27.2H14.1ZM26.3 28.5C23.9 28.5 22 26.5 22 24.1C22 21.7 23.9 19.7 26.3 19.7C28.7 19.7 30.7 21.7 30.7 24.1C30.7 26.5 28.7 28.5 26.3 28.5Z|M26.1 21.7C25.6 22.3 24.5 23.9 24.5 24.7C24.5 25.7 25.3 26.6 26.3 26.6C27.4 26.6 28.2 25.7 28.2 24.7C28.2 23.9 27.1 22.3 26.6 21.7C26.4 21.5 26.2 21.5 26.1 21.7Z|M11.3 9.7H20.7C21.0 9.7 21.3 9.4 21.3 9.1C21.3 8.7 21.0 8.5 20.7 8.5H11.3C11.0 8.5 10.7 8.7 10.7 9.1C10.7 9.4 11.0 9.7 11.3 9.7Z|M24.5 11.6C24.5 11.2 24.2 11 23.8 11H11.3C11.0 11 10.7 11.2 10.7 11.6C10.7 11.9 11.0 12.2 11.3 12.2H23.8C24.2 12.2 24.5 11.9 24.5 11.6Z|M24.5 14.1C24.5 13.7 24.2 13.5 23.8 13.5H13.8C13.5 13.5 13.2 13.7 13.2 14.1C13.2 14.4 13.5 14.7 13.8 14.7H23.8C24.2 14.7 24.5 14.4 24.5 14.1Z|M24.5 16.6C24.5 16.2 24.2 16 23.8 16H16.3C16.0 16 15.7 16.2 15.7 16.6C15.7 16.9 16.0 17.2 16.3 17.2H23.8C24.2 17.2 24.5 16.9 24.5 16.6Z|M22 19.1C22 18.7 21.7 18.5 21.3 18.5H17.6C17.2 18.5 17 18.7 17 19.1C17 19.4 17.2 19.7 17.6 19.7H21.3C21.7 19.7 22 19.4 22 19.1Z",
+  trust2: "0 0 32 32#M16 19.5H4.3C4.0 19.5 3.7 19.7 3.7 20.1C3.7 20.4 4.0 20.7 4.3 20.7H16C16.3 20.7 16.6 20.4 16.6 20.1C16.6 19.7 16.3 19.5 16 19.5Z|M16 22H4.3C4.0 22 3.7 22.2 3.7 22.6C3.7 22.9 4.0 23.2 4.3 23.2H16C16.3 23.2 16.6 22.9 16.6 22.6C16.6 22.2 16.3 22 16 22Z|M16 24.5H4.3C4.0 24.5 3.7 24.7 3.7 25.1C3.7 25.4 4.0 25.7 4.3 25.7H16C16.3 25.7 16.6 25.4 16.6 25.1C16.6 24.7 16.3 24.5 16 24.5Z|M16.8 7.5C17.5 7.5 18.0 6.9 18.0 6.2C18.0 5.5 17.5 5 16.8 5C16.1 5 15.5 5.5 15.5 6.2C15.5 6.9 16.1 7.5 16.8 7.5Z|M21.8 7.5C22.5 7.5 23.0 6.9 23.0 6.2C23.0 5.5 22.5 5 21.8 5C21.1 5 20.5 5.5 20.5 6.2C20.5 6.9 21.1 7.5 21.8 7.5Z|M26.8 7.5C27.5 7.5 28.0 6.9 28.0 6.2C28.0 5.5 27.5 5 26.8 5C26.1 5 25.5 5.5 25.5 6.2C25.5 6.9 26.1 7.5 26.8 7.5Z|M17.2 15.7H3.1C1.4 15.7 0 17.1 0 18.8V26.3C0 28.0 1.4 29.5 3.1 29.5H3.7V31.3C3.7 31.7 4.0 32 4.3 32C5.8 32 7.1 30.9 7.4 29.5H17.2C18.9 29.5 20.3 28.0 20.3 26.3V18.8C20.3 17.1 18.9 15.7 17.2 15.7ZM19.1 26.3C19.1 27.4 18.2 28.2 17.2 28.2H6.8C6.5 28.2 6.2 28.5 6.2 28.8C6.2 29.6 5.7 30.3 5 30.6V28.8C5 28.5 4.7 28.2 4.3 28.2H3.1C2.0 28.2 1.2 27.4 1.2 26.3V18.8C1.2 17.8 2.0 17 3.1 17H17.2C18.2 17 19.1 17.8 19.1 18.8V26.3Z|M28.8 0H14.7C13.0 0 11.6 1.4 11.6 3.1V9.3C11.6 11.0 13.0 12.5 14.7 12.5H24.3C24.6 13.9 25.9 15 27.4 15C27.7 15 28.0 14.7 28.0 14.3V12.5H28.8C30.5 12.5 32 11.0 32 9.3V3.1C32 1.4 30.5 0 28.8 0ZM30.7 9.3C30.7 10.4 29.9 11.2 28.8 11.2H27.4C27.0 11.2 26.8 11.5 26.8 11.8V13.6C26.0 13.3 25.5 12.6 25.5 11.8C25.5 11.5 25.2 11.2 24.9 11.2H14.7C13.7 11.2 12.8 10.4 12.8 9.3V3.1C12.8 2.0 13.7 1.2 14.7 1.2H28.8C29.9 1.2 30.7 2.0 30.7 3.1V9.3Z",
+  trust3: "0 0 40 40#M15.3 7.7C15.0 7.4 14.5 7.4 14.2 7.7L0.7 21.3C0.2 21.7 0 22.3 0 23.0C0 23.6 0.2 24.2 0.7 24.7C1.1 25.2 1.7 25.4 2.4 25.4C3.0 25.4 3.7 25.2 4.1 24.7L4.6 24.2V34.8C4.6 35.2 5.0 35.6 5.4 35.6H24.2C24.6 35.6 25 35.2 25 34.8V24.2L25.5 24.7C25.9 25.2 26.5 25.4 27.2 25.4C27.9 25.4 28.5 25.2 28.9 24.7C29.4 24.2 29.6 23.6 29.6 23.0C29.6 22.3 29.4 21.7 28.9 21.3L15.3 7.7ZM23.4 34.0H6.2V22.6L14.8 14.0L23.4 22.6V34.0ZM27.8 23.6C27.7 23.8 27.4 23.9 27.2 23.9C27.0 23.9 26.7 23.8 26.6 23.6L15.3 12.4C15.2 12.2 15.0 12.1 14.8 12.1C14.6 12.1 14.4 12.2 14.2 12.4L3.0 23.6C2.8 23.8 2.6 23.9 2.4 23.9C2.2 23.9 1.9 23.8 1.8 23.6C1.6 23.4 1.5 23.2 1.5 23.0C1.5 22.7 1.6 22.5 1.8 22.4L14.8 9.3L27.8 22.4C28.0 22.5 28.1 22.7 28.1 23.0C28.1 23.2 28.0 23.4 27.8 23.6Z|M15.7 25.4H18.5C18.6 25.4 18.7 25.3 18.7 25.3V22.5C18.7 22.4 18.6 22.3 18.5 22.3H15.7C15.6 22.3 15.6 22.4 15.6 22.5V25.3C15.6 25.3 15.6 25.4 15.7 25.4Z|M13.9 22.3H11.0C11.0 22.3 10.9 22.4 10.9 22.5V25.3C10.9 25.3 11.0 25.4 11.0 25.4H13.9C13.9 25.4 14.0 25.3 14.0 25.3V22.5C14.0 22.4 13.9 22.3 13.9 22.3Z|M15.7 30.1H18.5C18.6 30.1 18.7 30.0 18.7 30V27.1C18.7 27.1 18.6 27.0 18.5 27.0H15.7C15.6 27.0 15.6 27.1 15.6 27.1V30C15.6 30.0 15.6 30.1 15.7 30.1Z|M13.9 27.0H11.0C11.0 27.0 10.9 27.1 10.9 27.1V30C10.9 30.0 11.0 30.1 11.0 30.1H13.9C13.9 30.1 14.0 30.0 14.0 30V27.1C14.0 27.1 13.9 27.0 13.9 27.0Z|M39.2 12.1H38.3C38.0 9.5 36.2 7.2 33.7 6.3V5.1C33.7 4.7 33.4 4.3 32.9 4.3H29.8C29.4 4.3 29.0 4.7 29.0 5.1V6.3C26.5 7.2 24.7 9.5 24.4 12.1H23.5C23.1 12.1 22.8 12.5 22.8 12.9C22.8 13.4 23.1 13.7 23.5 13.7H39.2C39.6 13.7 40 13.4 40 12.9C40 12.5 39.6 12.1 39.2 12.1ZM29.0 8.0V9.8C29.0 10.2 29.4 10.6 29.8 10.6C30.2 10.6 30.6 10.2 30.6 9.8V5.9H32.1V9.8C32.1 10.2 32.5 10.6 32.9 10.6C33.4 10.6 33.7 10.2 33.7 9.8V8.0C35.3 8.8 36.5 10.3 36.8 12.1H25.9C26.2 10.3 27.4 8.8 29.0 8.0Z",
+};
+function Icon({ name }) {
+  const [vb, d] = ICONS[name].split("#");
+  return (
+    <svg viewBox={vb} fill="currentColor" aria-hidden="true">
+      {d.split("|").map((p, i) => <path key={i} d={p} />)}
+    </svg>
+  );
+}
+const Chevron = () => (<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 6l5 5 5-5" /></svg>);
+const Tick = () => (<svg viewBox="0 0 10 10" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 5.2l2 2 4-4.4" /></svg>);
+const Spin = () => (<svg viewBox="0 0 12 12" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M6 1.5v2M6 8.5v2M1.5 6h2M8.5 6h2M2.8 2.8l1.4 1.4M7.8 7.8l1.4 1.4M2.8 9.2l1.4-1.4M7.8 4.2l1.4-1.4" /></svg>);
+
+/* ---------- content (copied from vcbuilderinc.com) ---------- */
+const NAV = [["Home", "#top", true], ["About", "#about"], ["Services", "#services"], ["Projects", "#projects"], ["Contact", "#contact"]];
+
+const TRUST = [
+  ["trust1", "Licensed & Insured", "Every installation and remodel is completed with precision, durable materials, and professional standards that stand the test of time."],
+  ["trust2", "Clear Communication", "We keep you informed from consultation to final walkthrough, so you’re never left guessing about your project."],
+  ["trust3", "Reliable Service", "We show up on time, stay on schedule, and follow through on our commitments."],
+];
 
 const SERVICES = [
-  { t: "Windows & doors", d: "Energy-efficient replacement windows and entry, patio and sliding doors, installed and sealed properly." },
-  { t: "Siding & stucco", d: "New siding, stucco repair and re-skins that hold up to Sacramento summers and winter rain." },
-  { t: "Dry rot repair", d: "We find the damage, replace the rotted wood and seal it so it doesn't come back." },
-  { t: "Kitchen remodels", d: "Layouts, cabinets, counters and lighting, from a refresh to a full gut and rebuild." },
-  { t: "Bathroom remodels", d: "Tile, walk-in showers, shower glass, tubs and vanities, done start to finish." },
-  { t: "Interior & exterior paint", d: "Clean prep, quality paint and sharp lines, inside and out." },
-];
-
-const PROJECTS = [
-  { t: "Siding project, Midtown", d: "Durable, modern siding with a clean, updated finish.", src: IMG + "Bathroom-Remodels-Stock-Photo-scaled.jpeg" },
-  { t: "Bathroom remodel, Folsom", d: "Marble tile, glass walk-in shower, freestanding soaking tub, navy cabinetry and brass fixtures.", src: IMG + "Bathroom-Remodels-scaled.jpeg" },
-  { t: "Kitchen remodel, Rocklin", d: "Natural wood cabinets, exposed ceiling beams and a large island, modern meets rustic.", src: IMG + "Kitchen-Image-3-scaled.jpeg" },
-  { t: "Kitchen remodel, Loomis", d: "Marble surfaces, deep navy cabinets and brass accents with a smarter layout.", src: IMG + "Kitchen-Image-2-scaled.jpeg" },
-];
-
-const STEPS = [
-  { t: "Consultation & estimate", d: "We visit, look at the job and give you a clear, written estimate. Free." },
-  { t: "Plan & install", d: "Once you approve, we lock in scope, materials and timeline, then get to work." },
-  { t: "Final walkthrough", d: "We walk the finished job with you and don't call it done until you're happy." },
+  ["windows", "Windows & Doors Installation", "Professional installation that improves energy efficiency, security, and curb appeal.", "Windows-Doors-Image-scaled.jpeg"],
+  ["dryrot", "Dry Rot Repair", "Thorough removal and structural repair to restore strength and prevent future damage.", "Dry-Rot-Image-scaled.jpeg"],
+  ["siding", "Siding & Stucco", "Durable exterior solutions that protect your home while enhancing its appearance.", "Siding-Stock-Photo-scaled.jpeg"],
+  ["kitchen", "Kitchen Remodeling", "Functional and modern upgrades tailored to your space, style, and needs.", "Kitchen-Image-2-scaled.jpeg"],
+  ["bath", "Bathroom Remodeling", "Complete renovations including shower glass installation and updated finishes.", "Rectangle-13-5.webp"],
+  ["paint", "Interior & Exterior Painting", "Clean, professional painting services that refresh and protect your property.", "Frame-1317-1.webp"],
+  ["shower", "Shower Glass Door Installation", "Custom shower glass door installation designed for precision fit, clean finishes, and a modern bathroom upgrade.", "Rectangle-13-6-1.webp"],
 ];
 
 const WHY = [
-  { t: "Licensed & insured", d: "California license #972224, fully insured." },
-  { t: "No hidden costs", d: "Detailed, transparent estimates before any work starts." },
-  { t: "Clear communication", d: "You hear from us from consultation through walkthrough." },
-  { t: "On time, on schedule", d: "We show up when we say and keep the job moving." },
+  ["Professional Installation", "We deliver expert window and door installation, siding services, dry rot repair, and kitchen and bathroom remodeling using proper techniques and quality materials.", "Frame-160.webp"],
+  ["Reliable Home Remodeling", "From bathroom renovations to kitchen remodeling and shower glass installation, we focus on durable results and long-term value for homeowners.", "Frame-1309.webp"],
+  ["Transparent Estimates", "Clear, detailed construction estimates with no hidden costs — so you understand the full scope of your window, remodeling, or exterior project before work begins.", "Frame-1310.webp"],
+  ["Exterior Repair & Protection", "Our siding, stucco, painting, and dry rot repair services help protect your home from structural damage and weather exposure.", "Frame-1311.webp"],
+];
+
+const PROJECTS = [
+  ["Siding Project Midtown", "Siding", "This siding project upgraded the home’s exterior with durable, modern siding that enhances both protection and curb appeal. The clean lines and updated finish give the home a fresh, well maintained look that will last for years.", "Bathroom-Remodels-Stock-Photo-scaled.jpeg"],
+  ["Bathroom Remodel in Folsom", "Bathroom Remodel", "This bathroom remodel features elegant marble tile, a spacious glass walk in shower, and a freestanding soaking tub for a spa like feel. Navy cabinetry and warm brass fixtures add a modern touch to the bright, timeless design.", "Bathroom-Remodels-scaled.jpeg"],
+  ["Kitchen Remodel in Rocklin", "Kitchen Remodel", "This kitchen remodel features warm natural wood cabinetry, exposed ceiling beams, and a spacious island designed for both cooking and gathering. The design blends modern finishes with rustic elements to create a bright, welcoming space.", "Kitchen-Image-3-scaled.jpeg"],
+  ["Kitchen Remodel Loomis", "Kitchen Remodel", "This kitchen remodel in Loomis, CA features elegant marble surfaces, deep navy cabinetry, and warm brass accents for a modern, timeless look. The space was redesigned to improve both functionality and style with high end finishes throughout.", "Kitchen-Image-2-scaled.jpeg"],
+];
+
+const STEPS = [
+  ["01", "Frame-178.webp", [["Consultation Booking", 1], ["Consultation Done", 1]], "Consultation & Estimate", "We discuss your goals, assess your property, and provide a clear, detailed estimate for your window installation, remodeling, siding, or repair project."],
+  ["02", "Rectangle-15-3.webp", [["Project Scope Finalized", 1], ["Professional Installation Begins", 0]], "Planning & Professional Installation", "Once approved, we finalize materials, timeline, and scope of work before completing the installation or remodel with precision and care."],
+  ["03", "Frame-1313.webp", [["Final Walkthrough Completed", 1], ["Project Successfully Delivered", 1]], "Final Review & Completion", "We walk through the finished project with you to ensure everything meets expectations and is completed to a high standard."],
 ];
 
 const FAQS = [
-  { q: "Do you offer free estimates?", a: "Yes. Estimates are free in Sacramento and the surrounding areas." },
-  { q: "Are you licensed and insured?", a: "Yes. VC Builders is fully licensed (CA #972224) and insured in California." },
-  { q: "How long does a project take?", a: "Small jobs take a few weeks. Larger remodels or additions can take several months. You'll get a timeline with your estimate." },
-  { q: "Do you handle permits?", a: "Yes. We help with permits, planning and project management so you don't have to chase it." },
-  { q: "How do I get started?", a: "Call " + PHONE + " or fill out the estimate form and we'll schedule a consultation." },
+  ["Do you offer free estimates?", "Yes. VC Builders provides free estimates for homeowners in Sacramento and surrounding areas. Contact us to schedule a consultation and discuss your project."],
+  ["Are you licensed and insured?", "Yes. VC Builders is a fully licensed and insured general contractor in California, giving homeowners peace of mind that their project is handled professionally and safely."],
+  ["How long does a remodeling project take?", "Project timelines depend on the size and complexity of the project. Smaller renovations may take a few weeks, while larger remodels or additions may take several months."],
+  ["Do you help with permits and planning?", "Yes. VC Builders assists with permits, planning, and project management to ensure your construction project follows local Sacramento building requirements."],
+  ["How do I get started with my project?", "Getting started is easy. Contact VC Builders to schedule a consultation. We will review your goals, provide recommendations, and prepare an estimate for your project."],
 ];
 
-const NAV = [["Services", "#services"], ["Projects", "#projects"], ["Process", "#process"], ["FAQ", "#faq"], ["Contact", "#estimate"]];
+const FOOT_SERVICES = ["Window Installation", "Door Installation", "Dry Rot Repair", "Siding Services", "Stucco Work", "Kitchen Remodeling", "Bathroom Remodeling", "Shower Glass Door Installation", "Interior & Exterior Painting"];
+const FOOT_LINKS = [["Home", "#top"], ["About Us", "#about"], ["Services", "#services"], ["Projects", "#projects"], ["Contact", "#contact"], ["Privacy Policy", "https://vcbuilderinc.com/privacy-policy/"]];
 
-const Phone = () => (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>);
-const Shield = () => (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>);
-const Check = () => (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>);
-const Plus = () => (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>);
-
-function Reveal({ children, as: Tag = "div", className = "", ...rest }) {
-  const ref = useRef(null);
-  const [pending, setPending] = useState(false);
+/* ---------- helpers ---------- */
+function useCarousel(count, perView, auto) {
+  const [i, setI] = useState(0);
+  const max = Math.max(0, count - perView);
   useEffect(() => {
-    const el = ref.current;
-    if (!el || !("IntersectionObserver" in window)) return;
-    const r = el.getBoundingClientRect();
-    if (r.top < window.innerHeight * 0.9) return;
-    setPending(true);
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setPending(false); io.disconnect(); } }, { threshold: 0.12 });
-    io.observe(el);
-    const t = setTimeout(() => { setPending(false); io.disconnect(); }, 2500);
-    return () => { io.disconnect(); clearTimeout(t); };
-  }, []);
-  return <Tag ref={ref} className={`reveal ${pending ? "pending" : ""} ${className}`} {...rest}>{children}</Tag>;
+    if (!auto || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setI((v) => (v >= max ? 0 : v + 1)), auto);
+    return () => clearInterval(t);
+  }, [max, auto]);
+  return { i: Math.min(i, max), max, prev: () => setI((v) => Math.max(0, v - 1)), next: () => setI((v) => Math.min(max, v + 1)) };
+}
+function usePerView(cardW, gap, pad) {
+  const [n, setN] = useState(3);
+  useEffect(() => {
+    const f = () => setN(Math.max(1, Math.floor((window.innerWidth - pad + gap) / (cardW + gap))));
+    f(); window.addEventListener("resize", f);
+    return () => window.removeEventListener("resize", f);
+  }, [cardW, gap, pad]);
+  return n;
 }
 
-function Nav() {
+/* ---------- sections ---------- */
+function Header({ onEstimate }) {
+  const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
-  const close = () => setOpen(false);
+  useEffect(() => {
+    const f = () => setSolid(window.scrollY > 40);
+    f(); window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
+  }, []);
   return (
-    <header className="nav">
-      <div className="wrap">
-        <a href="#top" className="logo" aria-label="VC Builders home"><img src={IMG + "VC-Builder-Attachment.png"} alt="VC Builder Inc" /></a>
-        <nav aria-label="Main"><ul className="nav-links">{NAV.map(([l, h]) => <li key={h}><a href={h}>{l}</a></li>)}</ul></nav>
-        <div className="nav-right">
-          <a className="nav-phone" href={TEL}>{PHONE}</a>
-          <a className="btn btn-primary" href="#estimate">Free estimate</a>
-          <button className="menu-btn" aria-expanded={open} aria-controls="mmenu" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>
+    <>
+      <header className={`hdr ${solid ? "solid" : ""}`}>
+        <div className="wrap">
+          <div className="hdr-left">
+            <a href="#top" className="hdr-logo" aria-label="VC Builder Inc home"><img src={U + "VC-Builder-Attachment.png"} alt="VC Builder Inc" /></a>
+            <ul className="nav">{NAV.map(([l, h, a]) => <li key={l}><a href={h} className={a ? "active" : ""}>{l}</a></li>)}</ul>
+          </div>
+          <button className="btn hdr-cta" onClick={onEstimate}>Get a Free Estimate</button>
+          <button className="btn menu-btn" onClick={() => setOpen(true)} aria-expanded={open}>Menu</button>
         </div>
+      </header>
+      <div className={`drawer ${open ? "open" : ""}`} onClick={() => setOpen(false)}>
+        <nav className="drawer-panel" onClick={(e) => e.stopPropagation()}>
+          <button className="drawer-close" onClick={() => setOpen(false)} aria-label="Close menu">×</button>
+          {NAV.map(([l, h, a]) => <a key={l} href={h} className={a ? "active" : ""} onClick={() => setOpen(false)}>{l}</a>)}
+          <button className="btn btn-red" style={{ marginTop: 20 }} onClick={() => { setOpen(false); onEstimate(); }}>Get a Free Estimate</button>
+        </nav>
       </div>
-      <div id="mmenu" className={`mobile-menu ${open ? "open" : ""}`}>
-        <ul>
-          {NAV.map(([l, h]) => <li key={h}><a href={h} onClick={close}>{l}</a></li>)}
-          <li><a href={TEL} onClick={close}>Call {PHONE}</a></li>
-          <li><a className="btn btn-primary" href="#estimate" onClick={close}>Get a free estimate</a></li>
-        </ul>
-      </div>
-    </header>
+    </>
   );
 }
 
-function Hero() {
+function Hero({ onEstimate }) {
   return (
     <section className="hero" id="top">
-      <div className="wrap hero-grid">
-        <div className="hero-copy">
-          <h1>Windows, siding and remodels, built right.</h1>
-          <p className="lede">Sacramento's licensed contractor for the outside and inside of your home.</p>
-          <div className="hero-actions">
-            <a className="btn btn-primary" href="#estimate">Get a free estimate</a>
-            <a className="btn btn-ghost" href={TEL}><Phone />{PHONE}</a>
-          </div>
-          <div className="license"><Shield />Licensed and insured, CA Lic. #972224</div>
-        </div>
-        <div className="hero-photo">
-          <img src={IMG + "BG-14-1-1.webp"} alt="Two-story home with new gray lap siding and white-trimmed windows" fetchpriority="high" />
-          <div className="hero-tag"><strong>Sacramento and nearby</strong>Folsom, Rocklin, Loomis, Midtown</div>
-        </div>
+      <h1>Your Trusted Sacramento Contractor for Windows, Siding &amp; Home Remodeling</h1>
+      <p>Complete interior and exterior construction services handled with precision and integrity.</p>
+      <button className="btn btn-red" onClick={onEstimate}>Get a Free Estimate</button>
+      <div className="trust">
+        {TRUST.map(([ic, t, d]) => (
+          <div className="trust-item" key={t}><Icon name={ic} /><h3>{t}</h3><p>{d}</p></div>
+        ))}
       </div>
     </section>
   );
 }
 
 function Services() {
+  const per = usePerView(344, 16, 56);
+  const c = useCarousel(SERVICES.length, per, 3500);
+  const ref = useRef(null);
+  const [step, setStep] = useState(360);
+  useEffect(() => {
+    const f = () => { const el = ref.current?.querySelector(".svc-card"); if (el) setStep(el.offsetWidth + 16); };
+    f(); window.addEventListener("resize", f);
+    return () => window.removeEventListener("resize", f);
+  }, []);
   return (
     <section className="services" id="services">
-      <div className="wrap">
-        <Reveal className="sec-head">
-          <h2>Inside and out, one crew.</h2>
-          <p className="lede">From a rotted fascia board to a full kitchen, we handle the whole job so you don't juggle trades.</p>
-        </Reveal>
-        <Reveal className="svc-grid">
-          {SERVICES.map((s, i) => (
-            <article className="svc" key={s.t}>
-              <span className="svc-num">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{s.t}</h3>
-              <p>{s.d}</p>
+      <div className="svc-imgs">
+        {["Rectangle-12.webp", "Rectangle-13-2.webp", "Rectangle-14-2.webp"].map((f) => <img key={f} src={U + f} alt="Home exterior" loading="lazy" />)}
+      </div>
+      <div className="svc-head">
+        <h2 className="label">Our Construction &amp; Remodeling Services</h2>
+        <h2 className="statement">We provide professional interior and exterior services designed to improve, protect, and upgrade your home with long-lasting results.</h2>
+      </div>
+      <hr className="divider" />
+      <div className="carousel" ref={ref}>
+        <div className="track" style={{ transform: `translateX(-${c.i * step}px)` }}>
+          {SERVICES.map(([ic, t, d, img]) => (
+            <article className="svc-card" key={t}>
+              <div className="ph" style={{ backgroundImage: `url(${U + img})` }} />
+              <span className="ic"><Icon name={ic} /></span>
+              <h2>{t}</h2>
+              <p>{d}</p>
             </article>
           ))}
-        </Reveal>
+        </div>
+      </div>
+      <div className="arrows">
+        <button onClick={c.prev} disabled={c.i === 0} aria-label="Previous"><img src={U + "Vector-3.svg"} alt="" /></button>
+        <button onClick={c.next} disabled={c.i === c.max} aria-label="Next"><img src={U + "Vector-2.svg"} alt="" /></button>
       </div>
     </section>
   );
 }
 
-function Projects() {
-  const [i, setI] = useState(0);
-  const onKey = (e) => {
-    if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); setI((i + 1) % PROJECTS.length); }
-    if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); setI((i - 1 + PROJECTS.length) % PROJECTS.length); }
-  };
+function WhyChoose() {
   return (
-    <section className="projects on-slate" id="projects">
-      <div className="wrap">
-        <div className="proj-head">
-          <h2>Recent work.</h2>
-          <p className="lede">Real projects from homes around the Sacramento area.</p>
+    <>
+      <section className="why">
+        <div className="wrap">
+          <h2 className="label">Why Choose Us</h2>
+          <h2 className="statement">We don’t cut corners. We build with care, precision, and integrity every single time. That commitment is why homeowners continue to trust VC Builder with their homes.</h2>
+          <div className="collage">
+            {["Rectangle-12-3.jpg", "Rectangle-13-3.webp", "Rectangle-14-3.webp"].map((f) => <img key={f} src={U + f} alt="VC Builder project" loading="lazy" />)}
+          </div>
         </div>
-        <div className="proj-grid">
-          <div className="proj-stage">
-            {PROJECTS.map((p, k) => (
-              <img key={p.src} src={p.src} alt={p.t} className={k === i ? "active" : ""} loading={k === 0 ? "eager" : "lazy"} aria-hidden={k !== i} />
+      </section>
+      <hr className="sep" />
+      <section className="whyh">
+        <div className="whyh-grid">
+          <div className="whyh-label">
+            <h2>Why Homeowner choose us</h2>
+            <img src={U + "Vector-4-1.svg"} alt="" />
+          </div>
+          <div className="whyh-list">
+            {WHY.map(([t, d, img]) => (
+              <article className="whyh-card" key={t}>
+                <div className="ph" style={{ backgroundImage: `url(${U + img})` }} />
+                <div className="txt"><h2>{t}</h2><p>{d}</p></div>
+              </article>
             ))}
           </div>
-          <ul className="proj-list" role="tablist" aria-label="Projects" onKeyDown={onKey}>
-            {PROJECTS.map((p, k) => (
-              <li className="proj-item" key={p.t}>
-                <button role="tab" aria-selected={k === i} tabIndex={k === i ? 0 : -1} onClick={() => setI(k)} onMouseEnter={() => setI(k)}>
-                  <h3>{p.t}</h3>
-                  <p>{p.d}</p>
-                </button>
-              </li>
-            ))}
-          </ul>
+          <div className="spacer" />
         </div>
+      </section>
+    </>
+  );
+}
+
+function Projects() {
+  const c = useCarousel(PROJECTS.length, 1, 5000);
+  const ref = useRef(null);
+  const [w, setW] = useState(1256);
+  useEffect(() => {
+    const f = () => { const s = ref.current?.querySelector(".pslide"); if (s) setW(s.offsetWidth + 16); };
+    f(); window.addEventListener("resize", f);
+    return () => window.removeEventListener("resize", f);
+  }, []);
+  return (
+    <section className="projects" id="projects">
+      <div className="head">
+        <h2 className="label">Recent Projects</h2>
+        <h2 className="statement">Explore completed window installations, kitchen and bathroom remodels, siding upgrades, and exterior repairs handled by VC Builder.</h2>
+      </div>
+      <hr className="divider" />
+      <div className="pcar" ref={ref}>
+        <div className="ptrack" style={{ transform: `translateX(-${c.i * w}px)` }}>
+          {PROJECTS.map(([t, type, d, img]) => (
+            <article className="pslide" key={t}>
+              <img src={U + img} alt={t} loading="lazy" />
+              <div className="pinfo">
+                <h3>{t}</h3>
+                <div className="type"><b>Project Type</b> {type}</div>
+                <p>{d}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+      <div className="parrows">
+        <button onClick={c.prev} disabled={c.i === 0} aria-label="Previous project"><img src={U + "Vector-3.svg"} alt="" /></button>
+        <button onClick={c.next} disabled={c.i === c.max} aria-label="Next project"><img src={U + "Vector-2.svg"} alt="" /></button>
       </div>
     </section>
   );
@@ -173,55 +260,25 @@ function Projects() {
 
 function Process() {
   return (
-    <section id="process">
+    <section className="process">
       <div className="wrap">
-        <Reveal><h2>Three steps, no surprises.</h2></Reveal>
-        <Reveal className="steps">
-          {STEPS.map((s, k) => (
-            <div className="step" key={s.t}>
-              <span className="step-n">{k + 1}</span>
-              <h3>{s.t}</h3>
-              <p>{s.d}</p>
-            </div>
-          ))}
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function Why() {
-  return (
-    <section className="why">
-      <div className="wrap why-grid">
-        <Reveal className="why-photo"><img src={IMG + "Kitchen-Image-3-scaled.jpeg"} alt="Rocklin kitchen with wood cabinets and exposed beams" loading="lazy" /></Reveal>
-        <Reveal>
-          <h2>Why homeowners call us back.</h2>
-          <ul className="why-list">
-            {WHY.map((w) => (<li key={w.t}><Check /><div><strong>{w.t}</strong><span>{w.d}</span></div></li>))}
-          </ul>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function FAQ() {
-  const [open, setOpen] = useState(0);
-  return (
-    <section id="faq">
-      <div className="wrap faq-grid">
-        <Reveal>
-          <h2>Questions, answered.</h2>
-          <p className="lede" style={{ marginTop: 20 }}>Something else? Call <a href={TEL}>{PHONE}</a>.</p>
-        </Reveal>
-        <div className="faq-list">
-          {FAQS.map((f, k) => (
-            <div className="faq-item" key={f.q}>
-              <button className="faq-q" aria-expanded={open === k} aria-controls={`fa${k}`} onClick={() => setOpen(open === k ? -1 : k)}>
-                {f.q}<Plus />
-              </button>
-              <div id={`fa${k}`} className="faq-a" hidden={open !== k}>{f.a}</div>
+        <h2 className="label">Process</h2>
+        <h2 className="big">How We Work</h2>
+        <p className="sub">We make every project clear, organized, and stress-free from consultation to final walkthrough.</p>
+        <div className="steps">
+          {STEPS.map(([n, img, rows, t, d]) => (
+            <div className="step" key={n}>
+              <span className="num">{n}</span>
+              <div className="step-img" style={{ backgroundImage: `url(${U + img})` }}>
+                <div className="chk">
+                  <div className="t">STEP {n}</div>
+                  {rows.map(([r, done]) => (
+                    <div className="row" key={r}>{r}{done ? <span className="ok"><Tick /></span> : <span className="wip"><Spin /></span>}</div>
+                  ))}
+                </div>
+              </div>
+              <h3>{t}</h3>
+              <p>{d}</p>
             </div>
           ))}
         </div>
@@ -230,72 +287,62 @@ function FAQ() {
   );
 }
 
-function Estimate() {
-  const [v, setV] = useState({ name: "", phone: "", email: "", city: "", service: "", msg: "" });
-  const [errs, setErrs] = useState({});
-  const [state, setState] = useState("idle");
-  const set = (k) => (e) => setV({ ...v, [k]: e.target.value });
-
-  const submit = async (e) => {
-    e.preventDefault();
-    const er = {};
-    if (!v.name.trim()) er.name = "Please add your name.";
-    if (v.phone.replace(/\D/g, "").length < 10) er.phone = "Please add a 10-digit phone number.";
-    if (v.email && !/^\S+@\S+\.\S+$/.test(v.email)) er.email = "That email doesn't look right.";
-    if (!v.service) er.service = "Pick the service you need.";
-    setErrs(er);
-    if (Object.keys(er).length) return;
-    setState("sending");
-    // TODO: point this at your GoHighLevel form webhook, e.g.
-    // await fetch("https://services.leadconnectorhq.com/hooks/XXXX", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(v) });
-    await new Promise((r) => setTimeout(r, 700));
-    setState("sent");
-  };
-
-  const F = ({ id, label, full, children }) => (
-    <div className={`field ${full ? "full" : ""}`}>
-      <label htmlFor={id}>{label}</label>
-      {children}
-      {errs[id] && <span className="err" id={`${id}-e`}>{errs[id]}</span>}
-    </div>
-  );
-
+function About() {
   return (
-    <section className="estimate on-slate" id="estimate">
-      <div className="wrap est-grid">
-        <Reveal>
-          <h2>Tell us about your project.</h2>
-          <p className="lede" style={{ marginTop: 20 }}>Free, written estimate. We'll reach out within one business day.</p>
-          <div className="est-call">
-            <span>Rather talk now?</span>
-            <a href={TEL}>{PHONE}</a>
+    <section className="about" id="about">
+      <div className="about-card">
+        <h2>About VC Builder</h2>
+        <p className="lead">Quality craftsmanship backed by honest service and clear communication.</p>
+        <p>At VC Builder, we are committed to delivering professional window installation, home remodeling, siding, dry rot repair, stucco, and painting services with care and precision.</p>
+        <p>We believe every project deserves the same attention we would give our own home. From consultation to completion, we focus on transparency, reliability, and workmanship that stands the test of time.</p>
+        <p>Our goal is simple — provide dependable construction services homeowners can trust.</p>
+        <a className="btn btn-outline" href="https://vcbuilderinc.com/about/">Learn More</a>
+      </div>
+    </section>
+  );
+}
+
+function ReviewsFaq() {
+  const [open, setOpen] = useState(0);
+  return (
+    <>
+      <section className="reviews">
+        <div className="wrap">
+          <h2 className="label">Client Reviews</h2>
+          <h2 className="big">What Homeowners Say</h2>
+          <p>We take pride in delivering quality work and dependable service. Here’s what clients appreciate about working with VC Builder.</p>
+        </div>
+      </section>
+      <section className="faq">
+        <div className="wrap faq-grid">
+          <div>
+            <h2 className="label">FAQs</h2>
+            <h2 className="big">Frequently Asked Questions</h2>
+            <p>Have questions about your window installation, remodeling, or exterior project? Here are answers to common homeowner questions.</p>
           </div>
-        </Reveal>
-        <form onSubmit={submit} noValidate>
-          {state === "sent" ? (
-            <div className="sent" role="status">
-              <Check />
-              <h3>Thanks, {v.name.split(" ")[0]}.</h3>
-              <p className="small">We got your request and will call you soon.</p>
-            </div>
-          ) : (
-            <>
-              {F({ id: "name", label: "Name", children: <input id="name" autoComplete="name" value={v.name} onChange={set("name")} aria-invalid={!!errs.name} aria-describedby={errs.name ? "name-e" : undefined} /> })}
-              {F({ id: "phone", label: "Phone", children: <input id="phone" type="tel" autoComplete="tel" value={v.phone} onChange={set("phone")} aria-invalid={!!errs.phone} aria-describedby={errs.phone ? "phone-e" : undefined} /> })}
-              {F({ id: "email", label: "Email (optional)", children: <input id="email" type="email" autoComplete="email" value={v.email} onChange={set("email")} aria-invalid={!!errs.email} aria-describedby={errs.email ? "email-e" : undefined} /> })}
-              {F({ id: "city", label: "City", children: <input id="city" autoComplete="address-level2" value={v.city} onChange={set("city")} /> })}
-              {F({ id: "service", label: "Service", full: true, children: (
-                <select id="service" value={v.service} onChange={set("service")} aria-invalid={!!errs.service} aria-describedby={errs.service ? "service-e" : undefined}>
-                  <option value="">Choose one</option>
-                  {SERVICES.map((s) => <option key={s.t}>{s.t}</option>)}
-                  <option>Something else</option>
-                </select>) })}
-              {F({ id: "msg", label: "Project details (optional)", full: true, children: <textarea id="msg" value={v.msg} onChange={set("msg")} /> })}
-              <button className="btn btn-primary" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending..." : "Get my free estimate"}</button>
-              <p className="form-note">No spam. We only use this to contact you about your project.</p>
-            </>
-          )}
-        </form>
+          <div className="faq-list">
+            {FAQS.map(([q, a], k) => (
+              <div className="faq-item" key={q}>
+                <button className="faq-q" aria-expanded={open === k} onClick={() => setOpen(open === k ? -1 : k)}>{q}<Chevron /></button>
+                {open === k && <div className="faq-a">{a}</div>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function Cta({ onEstimate }) {
+  return (
+    <section className="cta" id="contact">
+      <div className="wrap"><h2>Start Your Home Improvement Project Today</h2></div>
+      <div className="wrap">
+        <div className="cta-bar">
+          <p>From windows and siding to full kitchen and bathroom remodeling, VC Builder delivers reliable craftsmanship you can trust.</p>
+          <button className="btn btn-red" onClick={onEstimate}>Get a Free Estimate</button>
+        </div>
       </div>
     </section>
   );
@@ -303,57 +350,100 @@ function Estimate() {
 
 function Footer() {
   return (
-    <footer>
-      <div className="wrap">
-        <div className="foot-grid">
-          <div>
-            <div className="foot-logo"><img src={IMG + "VC-Builder-Attachment.png"} alt="VC Builder Inc" /></div>
-            <p>General contractor serving Sacramento and surrounding communities.</p>
-            <p style={{ marginTop: 10 }}>CA Lic. #972224</p>
+    <>
+      <footer className="ft">
+        <div className="wrap">
+          <div className="ft-grid">
+            <div>
+              <img className="ft-logo" src={U + "VC-Builder-Attachment.png"} alt="VC Builder Inc" />
+              <p>Professional window installation, home remodeling, siding, dry rot repair, stucco, and painting services delivered with integrity and precision.</p>
+              <img className="vet" src={U + "image-1-3.svg"} alt="Veteran owned business" />
+            </div>
+            <div><h4>OUR SERVICES</h4><ul>{FOOT_SERVICES.map((s) => <li key={s}><a href="#services">{s}</a></li>)}</ul></div>
+            <div><h4>QUICK LINKS</h4><ul>{FOOT_LINKS.map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}</ul></div>
+            <div>
+              <h4>SERVICE AREAS</h4>
+              <p>Proudly serving homeowners in Sacramento and surrounding communities.</p>
+              <p className="lic">Licensed &amp; Insured Contractor<br />#972224</p>
+            </div>
           </div>
-          <div>
-            <h3>Services</h3>
-            <ul>{SERVICES.slice(0, 4).map((s) => <li key={s.t}><a href="#services">{s.t}</a></li>)}</ul>
-          </div>
-          <div>
-            <h3>Company</h3>
-            <ul>{NAV.map(([l, h]) => <li key={h}><a href={h}>{l}</a></li>)}</ul>
-          </div>
-          <div>
-            <h3>Contact</h3>
-            <ul>
-              <li><a href={TEL}>{PHONE}</a></li>
-              <li><a href="#estimate">Free estimate</a></li>
-            </ul>
+          <div className="ft-bottom">
+            <span>© {new Date().getFullYear()} VC Builder. All Rights Reserved.</span>
+            <span>Website Designed by <b>Foreign Media</b></span>
           </div>
         </div>
-        <div className="foot-bottom">
-          <span>© {new Date().getFullYear()} VC Builder Inc. All rights reserved.</span>
-          <a href="https://vcbuilderinc.com/privacy-policy/">Privacy policy</a>
-        </div>
+      </footer>
+      <div className="ft-mark" aria-hidden="true"><img src={U + "Frame-6.svg"} alt="" /></div>
+    </>
+  );
+}
+
+function EstimatePopup({ open, onClose }) {
+  const [v, setV] = useState({ name: "", email: "", phone: "", city: "", scope: "" });
+  const [state, setState] = useState("idle");
+  useEffect(() => {
+    const k = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", k);
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => window.removeEventListener("keydown", k);
+  }, [open, onClose]);
+  const set = (k) => (e) => setV({ ...v, [k]: e.target.value });
+  const submit = async (e) => {
+    e.preventDefault();
+    setState("sending");
+    // TODO: connect to your form backend / GoHighLevel webhook, e.g.
+    // await fetch("https://services.leadconnectorhq.com/hooks/XXXX", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(v) });
+    await new Promise((r) => setTimeout(r, 600));
+    setState("sent");
+  };
+  return (
+    <div className={`pop ${open ? "open" : ""}`} role="dialog" aria-modal="true" aria-label="Get a free project estimate">
+      <a className="pop-logo" href="#top" onClick={onClose}><img src={U + "VC-Builder-Attachment.png"} alt="VC Builder Inc" /></a>
+      <button className="pop-x" onClick={onClose} aria-label="Close">×</button>
+      <div className="pop-inner">
+        <div className="label">Submit Your Details</div>
+        <h2>Get a Free Project Estimate</h2>
+        <p className="sub">Tell us about your window, remodeling, or exterior project and we’ll get back to you with a clear, no-obligation estimate.</p>
+        <form onSubmit={submit}>
+          {state === "sent" ? (
+            <p className="msg">Thank you! Your request has been sent. We’ll be in touch shortly.</p>
+          ) : (
+            <>
+              <input placeholder="Full name" value={v.name} onChange={set("name")} autoComplete="name" />
+              <input type="email" placeholder="Email address" required value={v.email} onChange={set("email")} autoComplete="email" />
+              <input type="tel" placeholder="Phone number" required value={v.phone} onChange={set("phone")} autoComplete="tel" />
+              <input placeholder="Project City" value={v.city} onChange={set("city")} />
+              <div className="full">
+                <label htmlFor="scope">Tell Us About Your Project <span>*</span></label>
+                <textarea id="scope" placeholder="Project idea/scope" required value={v.scope} onChange={set("scope")} />
+              </div>
+              <button className="submit" disabled={state === "sending"}>{state === "sending" ? "Sending..." : "Get a Free Estimate"}</button>
+            </>
+          )}
+        </form>
       </div>
-    </footer>
+    </div>
   );
 }
 
 function App() {
+  const [pop, setPop] = useState(false);
+  const openPop = () => setPop(true);
   return (
     <>
-      <Nav />
+      <Header onEstimate={openPop} />
       <main>
-        <Hero />
+        <Hero onEstimate={openPop} />
         <Services />
+        <WhyChoose />
         <Projects />
         <Process />
-        <Why />
-        <FAQ />
-        <Estimate />
+        <About />
+        <ReviewsFaq />
+        <Cta onEstimate={openPop} />
       </main>
       <Footer />
-      <div className="callbar">
-        <a className="btn btn-ghost" href={TEL}><Phone />Call</a>
-        <a className="btn btn-primary" href="#estimate">Free estimate</a>
-      </div>
+      <EstimatePopup open={pop} onClose={() => setPop(false)} />
     </>
   );
 }
