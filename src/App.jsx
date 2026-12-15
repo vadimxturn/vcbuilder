@@ -93,31 +93,59 @@ function Header({ onEstimate }) {
     f(); window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, []);
+  useEffect(() => {
+    document.body.classList.toggle("menu-open", open);
+    const k = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", k);
+    const mq = window.matchMedia("(min-width:1025px)");
+    const r = () => mq.matches && setOpen(false);
+    mq.addEventListener("change", r);
+    return () => { window.removeEventListener("keydown", k); mq.removeEventListener("change", r); };
+  }, [open]);
+  const close = () => setOpen(false);
   return (
     <>
-      <header className={`hdr ${solid ? "solid" : ""}`}>
+      <header className={`hdr ${solid ? "solid" : ""} ${open ? "is-open" : ""}`}>
         <div className="wrap">
           <div className="hdr-left">
             <a href="/" className="hdr-logo" aria-label="VC Builder Inc home"><img src={U + "VC-Builder-Attachment.png"} alt="VC Builder Inc" /></a>
             <ul className="nav">{NAV.map(([l, h]) => <li key={l}><a href={h} className={PATH === h ? "active" : ""} aria-current={PATH === h ? "page" : undefined}>{l}</a></li>)}</ul>
           </div>
           <button className="btn hdr-cta" onClick={onEstimate}>Get a Free Estimate</button>
-          <button className="btn menu-btn" onClick={() => setOpen(true)} aria-expanded={open}>Menu</button>
+          <button className="burger" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mmenu" aria-label={open ? "Close menu" : "Open menu"}>
+            <span className="burger-txt">{open ? "Close" : "Menu"}</span>
+            <span className="burger-ic" aria-hidden="true"><i /><i /></span>
+          </button>
         </div>
       </header>
-      <div className={`drawer ${open ? "open" : ""}`} onClick={() => setOpen(false)}>
-        <nav className="drawer-panel" onClick={(e) => e.stopPropagation()}>
-          <button className="drawer-close" onClick={() => setOpen(false)} aria-label="Close menu">×</button>
-          {NAV.map(([l, h]) => <a key={l} href={h} className={PATH === h ? "active" : ""} onClick={() => setOpen(false)}>{l}</a>)}
-          <button className="btn btn-red" style={{ marginTop: 20 }} onClick={() => { setOpen(false); onEstimate(); }}>Get a Free Estimate</button>
+      <div id="mmenu" className={`mmenu ${open ? "open" : ""}`} aria-hidden={!open} inert={open ? undefined : ""}>
+        <nav className="mmenu-links" aria-label="Mobile">
+          {NAV.map(([l, h], i) => (
+            <a key={l} href={h} className={PATH === h ? "active" : ""} style={{ transitionDelay: open ? `${80 + i * 55}ms` : "0ms" }} onClick={close}>
+              <span className="mm-n">0{i + 1}</span>
+              <span className="mm-l">{l}</span>
+              <Arrow />
+            </a>
+          ))}
         </nav>
+        <div className="mmenu-foot" style={{ transitionDelay: open ? "380ms" : "0ms" }}>
+          <div className="mmenu-btns">
+            <button className="btn btn-red" onClick={() => { close(); onEstimate(); }}>Get a Free Estimate <Arrow /></button>
+            <a className="btn mm-call" href={TEL}>Call {PHONE}</a>
+          </div>
+          <div className="mmenu-info">
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <span>Mon – Fri · 8:00 AM – 5:00 PM</span>
+            <span>Licensed &amp; Insured · CA Lic. #972224</span>
+          </div>
+        </div>
       </div>
     </>
   );
 }
 
 function Hero({ onEstimate }) {
-return <><section className="hero" id="top"><div className="hero-copy"><span className="hero-badge"><ShieldSm />Licensed &amp; Insured · CA Lic. #972224</span><h1><span>Windows, Siding &amp;</span> <span>Remodeling in Sacramento</span></h1><p>Licensed, insured, and on schedule, from first estimate to final walkthrough.</p><div className="hero-actions"><button className="btn btn-red" onClick={onEstimate}>Get a Free Estimate <Arrow /></button><a className="btn hero-secondary" href="/projects">View Our Projects</a></div><ul className="hero-checks">{["Free Estimates", "Veteran Owned", "Residential Projects"].map((x) => <li key={x}><span><Tick /></span>{x}</li>)}</ul></div></section><section className="platform-strip" aria-label="Find VC Builder on these platforms"><a href="https://share.google/caiqk32CftFehVIKj" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Google"><img src="/img/logos/google.webp" alt="Google" style={{ height: 56 }} loading="lazy" /></a><a href="https://www.yelp.com/biz/vc-builder-citrus-heights-2" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Yelp"><img src="/img/logos/yelp.webp" alt="Yelp" style={{ height: 64 }} loading="lazy" /></a><a href="https://www.bbb.org/us/ca/citrus-heights/profile/general-contractor/vc-builder-inc-1156-90053490" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on BBB"><img src="/img/logos/bbb.webp" alt="BBB" style={{ height: 52 }} loading="lazy" /></a><a href="https://www.facebook.com/vcbuilderinc/" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Facebook"><img src="/img/logos/facebook.webp" alt="Facebook" style={{ height: 58 }} loading="lazy" /></a><a href="https://www.homeadvisor.com/rated.VCBuilderInc.92107452.html" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on HomeAdvisor"><img src="/img/logos/homeadvisor.webp" alt="HomeAdvisor" style={{ height: 34 }} loading="lazy" /></a></section></>;
+return <><section className="hero" id="top"><div className="hero-copy"><span className="hero-badge"><ShieldSm />Licensed &amp; Insured · CA Lic. #972224</span><h1><span>Sacramento’s Trusted</span> <span>General Contractor</span></h1><p>Windows, siding, dry rot repair, and kitchen &amp; bath remodels, licensed, insured, and on schedule.</p><div className="hero-actions"><button className="btn btn-red" onClick={onEstimate}>Get a Free Estimate <Arrow /></button><a className="btn hero-secondary" href="/projects">View Our Projects</a></div><ul className="hero-checks">{["Free Estimates", "Veteran Owned", "Residential Projects"].map((x) => <li key={x}><span><Tick /></span>{x}</li>)}</ul></div></section><section className="platform-strip" aria-label="Find VC Builder on these platforms"><a href="https://share.google/caiqk32CftFehVIKj" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Google"><img src="/img/logos/google.webp" alt="Google" style={{ height: 56 }} loading="lazy" /></a><a href="https://www.yelp.com/biz/vc-builder-citrus-heights-2" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Yelp"><img src="/img/logos/yelp.webp" alt="Yelp" style={{ height: 64 }} loading="lazy" /></a><a href="https://www.bbb.org/us/ca/citrus-heights/profile/general-contractor/vc-builder-inc-1156-90053490" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on BBB"><img src="/img/logos/bbb.webp" alt="BBB" style={{ height: 52 }} loading="lazy" /></a><a href="https://www.facebook.com/vcbuilderinc/" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Facebook"><img src="/img/logos/facebook.webp" alt="Facebook" style={{ height: 58 }} loading="lazy" /></a><a href="https://www.homeadvisor.com/rated.VCBuilderInc.92107452.html" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on HomeAdvisor"><img src="/img/logos/homeadvisor.webp" alt="HomeAdvisor" style={{ height: 34 }} loading="lazy" /></a></section></>;
 }
 
 function About() {
