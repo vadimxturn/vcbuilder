@@ -112,42 +112,7 @@ function Header({ onEstimate }) {
 }
 
 function Hero({ onEstimate }) {
-return <><section className="hero" id="top"><div className="hero-copy"><span className="hero-badge"><ShieldSm />Licensed &amp; Insured · CA Lic. #972224</span><h1><span>Windows, Siding &amp;</span> <span>Remodeling in Sacramento</span></h1><p>Licensed, insured, and on schedule, from first estimate to final walkthrough.</p><div className="hero-actions"><button className="btn btn-red" onClick={onEstimate}>Get a Free Estimate <Arrow /></button><a className="btn hero-secondary" href="#projects">View Our Projects</a></div><ul className="hero-checks">{["Free Estimates", "Veteran Owned", "Residential Projects"].map((x) => <li key={x}><span><Tick /></span>{x}</li>)}</ul></div></section><Finder /><section className="platform-strip" aria-label="Find VC Builder on these platforms"><a href="https://share.google/caiqk32CftFehVIKj" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Google"><img src="/img/logos/google.webp" alt="Google" style={{ height: 56 }} loading="lazy" /></a><a href="https://www.yelp.com/biz/vc-builder-citrus-heights-2" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Yelp"><img src="/img/logos/yelp.webp" alt="Yelp" style={{ height: 64 }} loading="lazy" /></a><a href="https://www.bbb.org/us/ca/citrus-heights/profile/general-contractor/vc-builder-inc-1156-90053490" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on BBB"><img src="/img/logos/bbb.webp" alt="BBB" style={{ height: 52 }} loading="lazy" /></a><a href="https://www.facebook.com/vcbuilderinc/" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Facebook"><img src="/img/logos/facebook.webp" alt="Facebook" style={{ height: 58 }} loading="lazy" /></a><a href="https://www.homeadvisor.com/rated.VCBuilderInc.92107452.html" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on HomeAdvisor"><img src="/img/logos/homeadvisor.webp" alt="HomeAdvisor" style={{ height: 34 }} loading="lazy" /></a></section></>;
-}
-
-const TIMELINES = ["As soon as possible", "Within 1–3 months", "3+ months out", "Just planning"];
-function Finder() {
-  const [f, setF] = useState({ service: "", city: "", timeline: "" });
-  const go = (e) => {
-    e.preventDefault();
-    window.dispatchEvent(new CustomEvent("open-estimate", { detail: f }));
-  };
-  return (
-    <form className="finder" onSubmit={go} aria-label="Start your free estimate">
-      <div className="finder-head">
-        <h2>Start Your Free Estimate</h2>
-        <p>Tell us a little about your project. It takes 30 seconds.</p>
-      </div>
-      <div className="finder-row">
-        <label><span>Service</span>
-          <select value={f.service} onChange={(e) => setF({ ...f, service: e.target.value })}>
-            <option value="">Choose a service</option>
-            {SERVICES.map(([, t]) => <option key={t}>{t}</option>)}
-          </select>
-        </label>
-        <label><span>Project city</span>
-          <input placeholder="e.g. Folsom" value={f.city} onChange={(e) => setF({ ...f, city: e.target.value })} />
-        </label>
-        <label><span>Timeline</span>
-          <select value={f.timeline} onChange={(e) => setF({ ...f, timeline: e.target.value })}>
-            <option value="">When to start?</option>
-            {TIMELINES.map((t) => <option key={t}>{t}</option>)}
-          </select>
-        </label>
-        <button className="btn btn-red finder-go" type="submit">Get Estimate <Arrow /></button>
-      </div>
-    </form>
-  );
+return <><section className="hero" id="top"><div className="hero-copy"><span className="hero-badge"><ShieldSm />Licensed &amp; Insured · CA Lic. #972224</span><h1><span>Windows, Siding &amp;</span> <span>Remodeling in Sacramento</span></h1><p>Licensed, insured, and on schedule, from first estimate to final walkthrough.</p><div className="hero-actions"><button className="btn btn-red" onClick={onEstimate}>Get a Free Estimate <Arrow /></button><a className="btn hero-secondary" href="#projects">View Our Projects</a></div><ul className="hero-checks">{["Free Estimates", "Veteran Owned", "Residential Projects"].map((x) => <li key={x}><span><Tick /></span>{x}</li>)}</ul></div></section><section className="platform-strip" aria-label="Find VC Builder on these platforms"><a href="https://share.google/caiqk32CftFehVIKj" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Google"><img src="/img/logos/google.webp" alt="Google" style={{ height: 56 }} loading="lazy" /></a><a href="https://www.yelp.com/biz/vc-builder-citrus-heights-2" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Yelp"><img src="/img/logos/yelp.webp" alt="Yelp" style={{ height: 64 }} loading="lazy" /></a><a href="https://www.bbb.org/us/ca/citrus-heights/profile/general-contractor/vc-builder-inc-1156-90053490" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on BBB"><img src="/img/logos/bbb.webp" alt="BBB" style={{ height: 52 }} loading="lazy" /></a><a href="https://www.facebook.com/vcbuilderinc/" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Facebook"><img src="/img/logos/facebook.webp" alt="Facebook" style={{ height: 58 }} loading="lazy" /></a><a href="https://www.homeadvisor.com/rated.VCBuilderInc.92107452.html" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on HomeAdvisor"><img src="/img/logos/homeadvisor.webp" alt="HomeAdvisor" style={{ height: 34 }} loading="lazy" /></a></section></>;
 }
 
 function About() {
@@ -339,6 +304,52 @@ function Process() {
   );
 }
 
+
+/* Paste real reviews here (copy from Google/Yelp). Leave empty to show platform cards.
+   Example: ["Maria G.", "Folsom", "Google", 5, "Review text..."] */
+const REVIEWS = [];
+const PLATFORMS = [
+  ["Google", "google", "https://share.google/caiqk32CftFehVIKj", 46],
+  ["Yelp", "yelp", "https://www.yelp.com/biz/vc-builder-citrus-heights-2", 52],
+  ["Facebook", "facebook", "https://www.facebook.com/vcbuilderinc/", 46],
+  ["BBB", "bbb", "https://www.bbb.org/us/ca/citrus-heights/profile/general-contractor/vc-builder-inc-1156-90053490", 44],
+  ["HomeAdvisor", "homeadvisor", "https://www.homeadvisor.com/rated.VCBuilderInc.92107452.html", 28],
+];
+const Star = () => (<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z" /></svg>);
+function ReviewSlider() {
+  const track = useRef(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+  const update = () => { const t = track.current; if (!t) return; setEdge({ start: t.scrollLeft < 8, end: t.scrollLeft + t.clientWidth > t.scrollWidth - 8 }); };
+  useEffect(() => { update(); window.addEventListener("resize", update); return () => window.removeEventListener("resize", update); }, []);
+  const move = (dir) => { const t = track.current; const card = t.querySelector(".rv-card"); t.scrollBy({ left: dir * (card.offsetWidth + 20), behavior: "smooth" }); };
+  const onKey = (e) => { if (e.key === "ArrowRight") { e.preventDefault(); move(1); } if (e.key === "ArrowLeft") { e.preventDefault(); move(-1); } };
+  return (
+    <div className="rv">
+      <div className="rv-track" ref={track} onScroll={update} onKeyDown={onKey} tabIndex={0} aria-label="Customer reviews">
+        {REVIEWS.length
+          ? REVIEWS.map(([name, city, src, stars, text]) => (
+              <figure className="rv-card" key={name + text.slice(0, 12)}>
+                <div className="rv-stars" aria-label={`${stars} out of 5 stars`}>{Array.from({ length: stars }, (_, i) => <Star key={i} />)}</div>
+                <blockquote>“{text}”</blockquote>
+                <figcaption><b>{name}</b><span>{city} · via {src}</span></figcaption>
+              </figure>
+            ))
+          : PLATFORMS.map(([n, f, href, h]) => (
+              <a className="rv-card rv-plat" key={n} href={href} target="_blank" rel="noopener noreferrer">
+                <img src={`/img/logos/${f}.webp`} alt={n} style={{ height: h }} loading="lazy" />
+                <p>See what homeowners say about VC Builder on {n}.</p>
+                <span className="rv-link">Read reviews on {n} <Arrow /></span>
+              </a>
+            ))}
+      </div>
+      <div className="rv-nav">
+        <button onClick={() => move(-1)} disabled={edge.start} aria-label="Previous reviews"><Arrow /></button>
+        <button onClick={() => move(1)} disabled={edge.end} aria-label="Next reviews"><Arrow /></button>
+      </div>
+    </div>
+  );
+}
+
 function ReviewsFaq() {
   const [open, setOpen] = useState(0);
   return (
@@ -349,6 +360,7 @@ function ReviewsFaq() {
           <h2 className="big">What Homeowners Say</h2>
           <p>We take pride in delivering quality work and dependable service. Here’s what clients appreciate about working with VC Builder.</p>
         </div>
+        <div className="wrap wide"><ReviewSlider /></div>
       </section>
       <section className="faq">
         <div className="wrap wide faq-grid">
