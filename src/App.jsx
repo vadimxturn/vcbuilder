@@ -130,20 +130,8 @@ function Header({ onEstimate }) {
 }
 
 function Hero({ onEstimate }) {
-  return (
-    <section className="hero" id="top">
-      <h1>Your Trusted Sacramento Contractor for Windows, Siding &amp; Home Remodeling</h1>
-      <p>Complete interior and exterior construction services handled with precision and integrity.</p>
-      <button className="btn btn-red" onClick={onEstimate}>Get a Free Estimate</button>
-      <div className="trust">
-        {TRUST.map(([ic, t, d]) => (
-          <div className="trust-item" key={t}><Icon name={ic} /><h3>{t}</h3><p>{d}</p></div>
-        ))}
-      </div>
-    </section>
-  );
+return <><section className="hero" id="top"><div className="hero-copy"><span className="hero-kicker">REMODELING / WINDOWS / EXTERIORS</span><h1>Upgrade Your Home<br/>Inside and Out</h1><p>Quality remodeling, window installation, and exterior solutions for Sacramento homeowners.</p><div className="hero-actions"><button className="btn btn-red" onClick={onEstimate}>Get a Free Estimate <Arrow /></button><a className="btn hero-secondary" href="#projects">View Our Work</a></div></div></section><section className="platform-strip" aria-label="Find VC Builder on these platforms"><a href="https://share.google/caiqk32CftFehVIKj" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=google.com&amp;sz=64" alt="" width="32" height="32"/>Google</a><a href="https://www.yelp.com/biz/vc-builder-citrus-heights-2" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=yelp.com&amp;sz=64" alt="" width="32" height="32"/>Yelp</a><a href="https://www.bbb.org/us/ca/citrus-heights/profile/general-contractor/vc-builder-inc-1156-90053490" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=bbb.org&amp;sz=64" alt="" width="32" height="32"/>BBB</a><a href="https://www.facebook.com/vcbuilderinc/" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=facebook.com&amp;sz=64" alt="" width="32" height="32"/>Facebook</a><a href="https://www.homeadvisor.com/rated.VCBuilderInc.92107452.html" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=homeadvisor.com&amp;sz=64" alt="" width="32" height="32"/>HomeAdvisor</a></section></>;
 }
-
 function Services({ onEstimate }) {
   return (
     <section className="services">
