@@ -29,7 +29,12 @@ const Tick = () => (<svg viewBox="0 0 10 10" fill="none" stroke="#fff" strokeWid
 const Spin = () => (<svg viewBox="0 0 12 12" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M6 1.5v2M6 8.5v2M1.5 6h2M8.5 6h2M2.8 2.8l1.4 1.4M7.8 7.8l1.4 1.4M2.8 9.2l1.4-1.4M7.8 4.2l1.4-1.4" /></svg>);
 
 /* ---------- content (copied from vcbuilderinc.com) ---------- */
-const NAV = [["Home", "#top", true], ["About", "#about"], ["Services", "#services"], ["Projects", "#projects"], ["Contact", "#contact"]];
+const PATH = (() => { const p = window.location.pathname.replace(/\.html$/, "").replace(/\/+$/, ""); return p === "" || p === "/index" ? "/" : p; })();
+const NAV = [["Home", "/"], ["About", "/about"], ["Services", "/services"], ["Projects", "/projects"], ["Contact", "/contact"]];
+const PHONE = "(916) 647-3128";
+const TEL = "tel:+19166473128";
+const EMAIL = "VCBleads@gmail.com";
+const slug = (s) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const TRUST = [
   ["trust1", "Licensed & Insured", "Every installation and remodel is completed with precision, durable materials, and professional standards that stand the test of time."],
@@ -76,7 +81,7 @@ const FAQS = [
 ];
 
 const FOOT_SERVICES = ["Window Installation", "Door Installation", "Dry Rot Repair", "Siding Services", "Stucco Work", "Kitchen Remodeling", "Bathroom Remodeling", "Shower Glass Door Installation", "Interior & Exterior Painting"];
-const FOOT_LINKS = [["Home", "#top"], ["About Us", "#about"], ["Services", "#services"], ["Projects", "#projects"], ["Contact", "#contact"], ["Privacy Policy", "https://vcbuilderinc.com/privacy-policy/"]];
+const FOOT_LINKS = [["Home", "/"], ["About Us", "/about"], ["Services", "/services"], ["Projects", "/projects"], ["Contact", "/contact"], ["Privacy Policy", "/privacy-policy"]];
 
 /* ---------- helpers ---------- */
 /* ---------- sections ---------- */
@@ -93,8 +98,8 @@ function Header({ onEstimate }) {
       <header className={`hdr ${solid ? "solid" : ""}`}>
         <div className="wrap">
           <div className="hdr-left">
-            <a href="#top" className="hdr-logo" aria-label="VC Builder Inc home"><img src={U + "VC-Builder-Attachment.png"} alt="VC Builder Inc" /></a>
-            <ul className="nav">{NAV.map(([l, h, a]) => <li key={l}><a href={h} className={a ? "active" : ""}>{l}</a></li>)}</ul>
+            <a href="/" className="hdr-logo" aria-label="VC Builder Inc home"><img src={U + "VC-Builder-Attachment.png"} alt="VC Builder Inc" /></a>
+            <ul className="nav">{NAV.map(([l, h]) => <li key={l}><a href={h} className={PATH === h ? "active" : ""} aria-current={PATH === h ? "page" : undefined}>{l}</a></li>)}</ul>
           </div>
           <button className="btn hdr-cta" onClick={onEstimate}>Get a Free Estimate</button>
           <button className="btn menu-btn" onClick={() => setOpen(true)} aria-expanded={open}>Menu</button>
@@ -103,7 +108,7 @@ function Header({ onEstimate }) {
       <div className={`drawer ${open ? "open" : ""}`} onClick={() => setOpen(false)}>
         <nav className="drawer-panel" onClick={(e) => e.stopPropagation()}>
           <button className="drawer-close" onClick={() => setOpen(false)} aria-label="Close menu">×</button>
-          {NAV.map(([l, h, a]) => <a key={l} href={h} className={a ? "active" : ""} onClick={() => setOpen(false)}>{l}</a>)}
+          {NAV.map(([l, h]) => <a key={l} href={h} className={PATH === h ? "active" : ""} onClick={() => setOpen(false)}>{l}</a>)}
           <button className="btn btn-red" style={{ marginTop: 20 }} onClick={() => { setOpen(false); onEstimate(); }}>Get a Free Estimate</button>
         </nav>
       </div>
@@ -112,7 +117,7 @@ function Header({ onEstimate }) {
 }
 
 function Hero({ onEstimate }) {
-return <><section className="hero" id="top"><div className="hero-copy"><span className="hero-badge"><ShieldSm />Licensed &amp; Insured · CA Lic. #972224</span><h1><span>Windows, Siding &amp;</span> <span>Remodeling in Sacramento</span></h1><p>Licensed, insured, and on schedule, from first estimate to final walkthrough.</p><div className="hero-actions"><button className="btn btn-red" onClick={onEstimate}>Get a Free Estimate <Arrow /></button><a className="btn hero-secondary" href="#projects">View Our Projects</a></div><ul className="hero-checks">{["Free Estimates", "Veteran Owned", "Residential Projects"].map((x) => <li key={x}><span><Tick /></span>{x}</li>)}</ul></div></section><section className="platform-strip" aria-label="Find VC Builder on these platforms"><a href="https://share.google/caiqk32CftFehVIKj" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Google"><img src="/img/logos/google.webp" alt="Google" style={{ height: 56 }} loading="lazy" /></a><a href="https://www.yelp.com/biz/vc-builder-citrus-heights-2" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Yelp"><img src="/img/logos/yelp.webp" alt="Yelp" style={{ height: 64 }} loading="lazy" /></a><a href="https://www.bbb.org/us/ca/citrus-heights/profile/general-contractor/vc-builder-inc-1156-90053490" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on BBB"><img src="/img/logos/bbb.webp" alt="BBB" style={{ height: 52 }} loading="lazy" /></a><a href="https://www.facebook.com/vcbuilderinc/" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Facebook"><img src="/img/logos/facebook.webp" alt="Facebook" style={{ height: 58 }} loading="lazy" /></a><a href="https://www.homeadvisor.com/rated.VCBuilderInc.92107452.html" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on HomeAdvisor"><img src="/img/logos/homeadvisor.webp" alt="HomeAdvisor" style={{ height: 34 }} loading="lazy" /></a></section></>;
+return <><section className="hero" id="top"><div className="hero-copy"><span className="hero-badge"><ShieldSm />Licensed &amp; Insured · CA Lic. #972224</span><h1><span>Windows, Siding &amp;</span> <span>Remodeling in Sacramento</span></h1><p>Licensed, insured, and on schedule, from first estimate to final walkthrough.</p><div className="hero-actions"><button className="btn btn-red" onClick={onEstimate}>Get a Free Estimate <Arrow /></button><a className="btn hero-secondary" href="/projects">View Our Projects</a></div><ul className="hero-checks">{["Free Estimates", "Veteran Owned", "Residential Projects"].map((x) => <li key={x}><span><Tick /></span>{x}</li>)}</ul></div></section><section className="platform-strip" aria-label="Find VC Builder on these platforms"><a href="https://share.google/caiqk32CftFehVIKj" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Google"><img src="/img/logos/google.webp" alt="Google" style={{ height: 56 }} loading="lazy" /></a><a href="https://www.yelp.com/biz/vc-builder-citrus-heights-2" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Yelp"><img src="/img/logos/yelp.webp" alt="Yelp" style={{ height: 64 }} loading="lazy" /></a><a href="https://www.bbb.org/us/ca/citrus-heights/profile/general-contractor/vc-builder-inc-1156-90053490" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on BBB"><img src="/img/logos/bbb.webp" alt="BBB" style={{ height: 52 }} loading="lazy" /></a><a href="https://www.facebook.com/vcbuilderinc/" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Facebook"><img src="/img/logos/facebook.webp" alt="Facebook" style={{ height: 58 }} loading="lazy" /></a><a href="https://www.homeadvisor.com/rated.VCBuilderInc.92107452.html" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on HomeAdvisor"><img src="/img/logos/homeadvisor.webp" alt="HomeAdvisor" style={{ height: 34 }} loading="lazy" /></a></section></>;
 }
 
 function About() {
@@ -127,12 +132,12 @@ function About() {
           <div className="hh-about-copy">
             <p>At VC Builder, we are committed to delivering professional window installation, home remodeling, siding, dry rot repair, stucco, and painting services with care and precision.</p>
             <p>We believe every project deserves the same attention we would give our own home. From consultation to completion, we focus on transparency, reliability, and workmanship that stands the test of time. Our goal is simple — provide dependable construction services homeowners can trust.</p>
-            <a className="btn" href="https://vcbuilderinc.com/about/">Learn More <Arrow /></a>
+            <a className="btn" href="/about">Learn More <Arrow /></a>
           </div>
         </div>
         <div className="hh-gallery">
           {[["/img/windows.webp", "Window installation"], [U + "Kitchen-Image-3-scaled.jpeg", "Kitchen remodel in Rocklin"], [U + "Bathroom-Remodels-scaled.jpeg", "Bathroom remodel in Folsom"], ["/img/exterior.webp", "Home exterior"]].map(([src, alt]) => <img key={src} src={src} alt={alt} loading="lazy" />)}
-          <a className="hh-circle" href="#projects"><Arrow /><span>View<br />projects</span></a>
+          <a className="hh-circle" href="/projects"><Arrow /><span>View<br />projects</span></a>
         </div>
       </div>
       <div className="facts">
@@ -154,14 +159,14 @@ function Services({ onEstimate }) {
       </div>
       <div className="wrap svc-grid">
         {SERVICES.map(([ic, t, d, img]) => (
-          <article className="svc-card" key={t}>
+          <a className="svc-card" key={t} href={`/services#${slug(t)}`}>
             <div className="ph" style={{ backgroundImage: `url(${img.startsWith("/") ? img : U + img})` }} />
             <div className="body">
               <span className="ic"><Icon name={ic} /></span>
               <h2>{t}</h2>
               <p>{d}</p>
             </div>
-          </article>
+          </a>
         ))}
         <div className="svc-cta">
           <div>
@@ -246,20 +251,20 @@ function WhyBento() {
 }
 
 const CATS = ["All", "Siding", "Bathroom Remodel", "Kitchen Remodel"];
-function Projects() {
+function Projects({ head = true }) {
   const [cat, setCat] = useState("All");
   const list = PROJECTS.filter((p) => cat === "All" || p[1] === cat);
   return (
     <section className="projects" id="projects">
       <div className="wrap wide">
-        <div className="proj-top">
+        {head && <div className="proj-top">
           <div>
             <span className="label">Recent Projects</span>
             <h2 className="hh-h2">Discover Our Work</h2>
           </div>
           <p>Explore completed window installations, kitchen and bathroom remodels, siding upgrades, and exterior repairs handled by VC Builder.</p>
-        </div>
-        <div className="tabs" role="tablist" aria-label="Filter projects">
+        </div>}
+        <div className={`tabs ${head ? "" : "tabs-top"}`} role="tablist" aria-label="Filter projects">
           {CATS.map((c) => <button key={c} role="tab" aria-selected={cat === c} className={cat === c ? "on" : ""} onClick={() => setCat(c)}>{c === "All" ? "All Projects" : c}</button>)}
         </div>
         <div className="proj-grid">
@@ -350,44 +355,49 @@ function ReviewSlider() {
   );
 }
 
-function ReviewsFaq() {
-  const [open, setOpen] = useState(0);
+function Reviews() {
   return (
-    <>
-      <section className="reviews">
-        <div className="wrap">
-          <h2 className="label">Client Reviews</h2>
-          <h2 className="big">What Homeowners Say</h2>
-          <p>We take pride in delivering quality work and dependable service. Here’s what clients appreciate about working with VC Builder.</p>
-        </div>
-        <div className="wrap wide"><ReviewSlider /></div>
-      </section>
-      <section className="faq">
-        <div className="wrap wide faq-grid">
-          <div>
-            <h2 className="label">FAQs</h2>
-            <h2 className="big">Frequently Asked Questions</h2>
-            <p>Have questions about your window installation, remodeling, or exterior project? Here are answers to common homeowner questions.</p>
-          </div>
-          <div className="faq-list">
-            {FAQS.map(([q, a], k) => (
-              <div className="faq-item" key={q}>
-                <button className="faq-q" aria-expanded={open === k} onClick={() => setOpen(open === k ? -1 : k)}>{q}<Chevron /></button>
-                {open === k && <div className="faq-a">{a}</div>}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
+    <section className="reviews">
+      <div className="wrap">
+        <h2 className="label">Client Reviews</h2>
+        <h2 className="big">What Homeowners Say</h2>
+        <p>We take pride in delivering quality work and dependable service. Here’s what clients appreciate about working with VC Builder.</p>
+      </div>
+      <div className="wrap wide"><ReviewSlider /></div>
+    </section>
   );
 }
 
+function Faq() {
+  const [open, setOpen] = useState(0);
+  return (
+    <section className="faq">
+      <div className="wrap wide faq-grid">
+        <div>
+          <h2 className="label">FAQs</h2>
+          <h2 className="big">Frequently Asked Questions</h2>
+          <p>Have questions about your window installation, remodeling, or exterior project? Here are answers to common homeowner questions.</p>
+        </div>
+        <div className="faq-list">
+          {FAQS.map(([q, ans], k) => (
+            <div className="faq-item" key={q}>
+              <button className="faq-q" aria-expanded={open === k} onClick={() => setOpen(open === k ? -1 : k)}>{q}<Chevron /></button>
+              {open === k && <div className="faq-a">{ans}</div>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const ReviewsFaq = () => (<><Reviews /><Faq /></>);
+
 function Cta({ onEstimate }) {
   return (
-    <section className="cta2" id="contact">
+    <section className="cta2">
       <div className="wrap">
-        <h2>Ready to Start Your Home Improvement Project?</h2>
+        <h2>Start Your Home Improvement Project Today</h2>
         <p>From windows and siding to full kitchen and bathroom remodeling, VC Builder delivers reliable craftsmanship you can trust.</p>
         <button className="btn btn-red" onClick={onEstimate}>Get a Free Estimate <Arrow /></button>
       </div>
@@ -407,11 +417,12 @@ function Footer({ onEstimate }) {
           <button className="btn btn-red" onClick={onEstimate}>Get a Free Estimate</button>
         </div>
         <div className="ft-grid">
-          <div><h4>Our Services</h4><ul className="two">{FOOT_SERVICES.map((s) => <li key={s}><a href="#services">{s}</a></li>)}</ul></div>
+          <div><h4>Our Services</h4><ul className="two">{FOOT_SERVICES.map((s) => <li key={s}><a href="/services">{s}</a></li>)}</ul></div>
           <div><h4>Quick Links</h4><ul>{FOOT_LINKS.slice(0, 5).map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}</ul></div>
           <div className="ft-area">
             <h4>Service Areas</h4>
             <p>Proudly serving homeowners in Sacramento and surrounding communities.</p>
+            <p className="ft-contact"><a href={TEL}>{PHONE}</a><br /><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
             <div className="ft-badges">
               <div className="ft-lic">Licensed &amp; Insured<b>CA Lic. #972224</b></div>
               <img className="vet" src={U + "image-1-3.svg"} alt="Veteran owned business" />
@@ -420,14 +431,14 @@ function Footer({ onEstimate }) {
         </div>
         <div className="ft-bottom">
           <span>© {new Date().getFullYear()} VC Builder. All Rights Reserved.</span>
-          <nav><a href="https://vcbuilderinc.com/privacy-policy/">Privacy Policy</a><span>Website Designed by Foreign Media</span></nav>
+          <nav><a href="/privacy-policy">Privacy Policy</a><span>Website Designed by Foreign Media</span></nav>
         </div>
       </div>
     </footer>
   );
 }
 
-function EstimatePopup({ open, onClose, prefill }) {
+function EstimateForm({ prefill }) {
   const [v, setV] = useState({ name: "", email: "", phone: "", city: "", scope: "" });
   const [state, setState] = useState("idle");
   useEffect(() => {
@@ -435,12 +446,6 @@ function EstimatePopup({ open, onClose, prefill }) {
     const bits = [prefill.service && `Service: ${prefill.service}`, prefill.timeline && `Timeline: ${prefill.timeline}`].filter(Boolean).join("\n");
     setV((x) => ({ ...x, city: prefill.city || x.city, scope: bits ? bits + "\n\n" : x.scope }));
   }, [prefill]);
-  useEffect(() => {
-    const k = (e) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", k);
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => window.removeEventListener("keydown", k);
-  }, [open, onClose]);
   const set = (k) => (e) => setV({ ...v, [k]: e.target.value });
   const submit = async (e) => {
     e.preventDefault();
@@ -451,32 +456,268 @@ function EstimatePopup({ open, onClose, prefill }) {
     setState("sent");
   };
   return (
+    <form className="est-form" onSubmit={submit}>
+      {state === "sent" ? (
+        <p className="msg" role="status">Thank you! Your request has been sent. We’ll be in touch shortly.</p>
+      ) : (
+        <>
+          <input placeholder="Full name" aria-label="Full name" value={v.name} onChange={set("name")} autoComplete="name" />
+          <input type="email" placeholder="Email address" aria-label="Email address" required value={v.email} onChange={set("email")} autoComplete="email" />
+          <input type="tel" placeholder="Phone number" aria-label="Phone number" required value={v.phone} onChange={set("phone")} autoComplete="tel" />
+          <input placeholder="Project City" aria-label="Project city" value={v.city} onChange={set("city")} />
+          <div className="full">
+            <label>Tell Us About Your Project <span>*</span>
+              <textarea placeholder="Project idea/scope" required value={v.scope} onChange={set("scope")} />
+            </label>
+          </div>
+          <button className="submit" disabled={state === "sending"}>{state === "sending" ? "Sending..." : "Get a Free Estimate"}</button>
+        </>
+      )}
+    </form>
+  );
+}
+
+function EstimatePopup({ open, onClose, prefill }) {
+  useEffect(() => {
+    const k = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", k);
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => window.removeEventListener("keydown", k);
+  }, [open, onClose]);
+  return (
     <div className={`pop ${open ? "open" : ""}`} role="dialog" aria-modal="true" aria-label="Get a free project estimate">
-      <a className="pop-logo" href="#top" onClick={onClose}><img src={U + "VC-Builder-Attachment.png"} alt="VC Builder Inc" /></a>
+      <a className="pop-logo" href="/" onClick={onClose}><img src={U + "VC-Builder-Attachment.png"} alt="VC Builder Inc" /></a>
       <button className="pop-x" onClick={onClose} aria-label="Close">×</button>
       <div className="pop-inner">
         <div className="label">Submit Your Details</div>
         <h2>Get a Free Project Estimate</h2>
         <p className="sub">Tell us about your window, remodeling, or exterior project and we’ll get back to you with a clear, no-obligation estimate.</p>
-        <form onSubmit={submit}>
-          {state === "sent" ? (
-            <p className="msg">Thank you! Your request has been sent. We’ll be in touch shortly.</p>
-          ) : (
-            <>
-              <input placeholder="Full name" value={v.name} onChange={set("name")} autoComplete="name" />
-              <input type="email" placeholder="Email address" required value={v.email} onChange={set("email")} autoComplete="email" />
-              <input type="tel" placeholder="Phone number" required value={v.phone} onChange={set("phone")} autoComplete="tel" />
-              <input placeholder="Project City" value={v.city} onChange={set("city")} />
-              <div className="full">
-                <label htmlFor="scope">Tell Us About Your Project <span>*</span></label>
-                <textarea id="scope" placeholder="Project idea/scope" required value={v.scope} onChange={set("scope")} />
-              </div>
-              <button className="submit" disabled={state === "sending"}>{state === "sending" ? "Sending..." : "Get a Free Estimate"}</button>
-            </>
-          )}
-        </form>
+        <EstimateForm prefill={prefill} />
       </div>
     </div>
+  );
+}
+
+/* ================= INNER PAGES ================= */
+const est = (service) => window.dispatchEvent(new CustomEvent("open-estimate", { detail: service ? { service } : null }));
+
+function PageHero({ label, title, sub, img, cta = true }) {
+  return (
+    <section className="phero" style={img ? { backgroundImage: `linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.45) 45%,rgba(0,0,0,.15) 85%),url(${img})` } : undefined}>
+      <div className="wrap wide phero-in">
+        <span className="hero-badge">{label}</span>
+        <h1>{title}</h1>
+        {sub && <p>{sub}</p>}
+        {cta && <div className="hero-actions"><button className="btn btn-red" onClick={() => est()}>Get a Free Estimate <Arrow /></button><a className="btn hero-secondary" href={TEL}>Call {PHONE}</a></div>}
+      </div>
+    </section>
+  );
+}
+
+const VALUES = [
+  ["trust1", "Integrity", "We believe construction services should be honest, transparent, and handled with accountability."],
+  ["trust3", "Long-Term Value", "Our focus is delivering results that last — not quick fixes."],
+  ["windows", "Quality Workmanship", "Every window installation, remodel, siding project, or repair is completed using proper techniques and durable materials."],
+  ["trust2", "Clear Communication", "We keep homeowners informed throughout the project to ensure expectations are aligned."],
+];
+const WHY2 = [
+  ["Professional Craftsmanship", "Every window installation, remodeling project, siding repair, and painting service is completed with attention to detail and proper techniques."],
+  ["Clear & Transparent Estimates", "We provide detailed project scopes and straightforward pricing before work begins."],
+  ["Reliable & Organized", "We stay on schedule, maintain clean work areas, and keep communication consistent."],
+  ["Respect for Your Property", "We treat your home with care throughout every stage of the project."],
+];
+
+function WhyGrid() {
+  return (
+    <section className="why2">
+      <div className="wrap wide">
+        <span className="label">Why VC Builder</span>
+        <h2 className="hh-h2">Why Homeowners Choose VC Builder for Construction &amp; Remodeling</h2>
+        <div className="why2-grid">
+          {WHY2.map(([t, d], i) => <div key={t}><span className="why2-n">0{i + 1}</span><h3>{t}</h3><p>{d}</p></div>)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function AboutPage() {
+  return (
+    <>
+      <PageHero label="About Us" title="About VC Builders | Sacramento General Contractor" sub="From window and door installation to full kitchen and bathroom remodeling, we focus on delivering dependable results homeowners can feel confident about." img="/img/exterior.webp" />
+      <section className="pg-sec">
+        <div className="wrap wide about-intro">
+          <div className="about-media">
+            <img src={U + "Rectangle-13-2.webp"} alt="Home exterior by VC Builder" loading="lazy" />
+            <div className="about-badge"><b>Licensed &amp; Insured</b>CA Contractor #972224</div>
+          </div>
+          <div className="about-copy">
+            <span className="label">About VC Builder</span>
+            <h2 className="hh-h2" style={{ margin: "14px 0 22px" }}>Built on craftsmanship, guided by integrity, and committed to doing the job right.</h2>
+            <p>At VC Builder, we are dedicated to delivering high-quality construction services with care, precision, and accountability.</p>
+            <p>We work closely with homeowners to enhance and protect their properties through expert window and door installation, dry rot repair, siding, stucco, painting, and complete kitchen and bathroom remodeling — including professional shower glass door installation.</p>
+            <p>Our approach is simple: communicate clearly, provide honest pricing, and complete every project with attention to detail and respect for your home.</p>
+            <p>We believe quality workmanship should never be compromised. That commitment is what drives every project we take on.</p>
+          </div>
+        </div>
+      </section>
+      <div className="facts"><div className="wrap wide facts-row">{[["#972224", "CA contractor license"], ["7", "Core services"], ["Free", "Project estimates"], ["Veteran", "Owned business"]].map(([n, l]) => <div key={l}><b>{n}</b><span>{l}</span></div>)}</div></div>
+      <section className="pg-sec mission">
+        <div className="wrap wide">
+          <div className="mission-top">
+            <div><span className="label">Our Values</span><h2 className="hh-h2" style={{ marginTop: 14 }}>Our Mission</h2></div>
+            <p>Our mission is to treat every project with the same care and attention we would give our own home. We are committed to delivering quality workmanship, honest pricing, and dependable service that homeowners can trust.</p>
+          </div>
+          <div className="values">
+            {VALUES.map(([ic, t, d]) => <div className="value" key={t}><span className="value-ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p></div>)}
+          </div>
+        </div>
+      </section>
+      <Services onEstimate={() => est()} />
+      <WhyGrid />
+      <Faq />
+      <Cta onEstimate={() => est()} />
+    </>
+  );
+}
+
+const SERVICE_DETAILS = [
+  ["Window Installation", "Professional window installation services designed to improve energy efficiency, security, and curb appeal.", ["Removal of old windows", "Installation of energy-efficient windows", "Proper sealing and insulation", "Clean finishing and trim work"], "Request a Window Installation Estimate", "/img/windows.webp"],
+  ["Door Installation", "Expert installation of exterior and interior doors to enhance security and functionality.", ["Door replacement and fitting", "Hardware installation", "Proper alignment and sealing", "Clean finishing"], "Get a Door Installation Quote", U + "Windows-Doors-Image-scaled.jpeg"],
+  ["Kitchen Remodeling", "Complete kitchen remodeling services tailored to improve layout, functionality, and modern appeal.", ["Cabinet installation", "Countertop upgrades", "Lighting improvements", "Flooring updates"], "Start Your Kitchen Remodel", U + "Kitchen-Image-2-scaled.jpeg"],
+  ["Bathroom Remodeling", "Professional bathroom renovations designed for comfort and efficiency.", ["Shower and tub upgrades", "Tile installation", "Fixture replacement", "Vanity updates"], "Request a Bathroom Remodeling Estimate", U + "Rectangle-13-5.webp"],
+  ["Shower Glass Door Installation", "Custom shower glass installation for modern, clean, and durable bathroom finishes.", ["Frameless glass installation", "Sliding or hinged door systems", "Precision measurement and fitting"], "Request Shower Door Estimate", "/img/shower-glass.webp"],
+  ["Siding & Stucco", "Exterior siding and stucco services designed to protect and enhance your home.", ["New siding installation", "Stucco application and repair", "Exterior finishing"], "Request an Exterior Service Quote", U + "Siding-Stock-Photo-scaled.jpeg"],
+  ["Dry Rot Repair", "Thorough removal and structural repair services designed to restore damaged wood and protect your home from long-term structural issues.", ["Inspection and identification of dry rot damage", "Removal of affected wood and materials", "Structural repair and reinforcement", "Replacement with properly treated materials"], "Get a Dry Rot Repair Estimate", U + "Dry-Rot-Image-scaled.jpeg"],
+  ["Interior & Exterior Painting", "Professional painting services that refresh, protect, and enhance the appearance of your home.", ["Interior wall and ceiling painting", "Exterior siding and trim painting", "Surface preparation and sanding", "Primer and protective coating application"], "Request a Painting Estimate", "/img/painting.webp"],
+  ["ADA Compliant Bathrooms", "Safe, accessible bathroom upgrades designed to meet ADA standards and improve mobility, comfort, and independence for every user.", ["Mobile accessibility", "Curbless showers", "Wider doorways for wheelchair access", "Shower benches or built-in seating"], "Get an ADA Bathroom Quote", U + "Bathroom-Remodels-scaled.jpeg"],
+];
+// card-name -> detail-row anchor aliases (homepage cards link here)
+const ALIAS = { "windows-and-doors-installation": "window-installation", "siding-and-stucco": "siding-and-stucco", "kitchen-remodeling": "kitchen-remodeling", "bathroom-remodeling": "bathroom-remodeling", "shower-glass-door-installation": "shower-glass-door-installation", "dry-rot-repair": "dry-rot-repair", "interior-and-exterior-painting": "interior-and-exterior-painting" };
+
+function ServicesPage() {
+  useEffect(() => {
+    const h = window.location.hash.slice(1);
+    const id = ALIAS[h] || h;
+    if (id) setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: "start" }), 50);
+  }, []);
+  return (
+    <>
+      <PageHero label="Our Services" title="Professional Remodeling & Construction Services in Sacramento" sub="From window and door installation to full kitchen and bathroom remodeling, we focus on delivering dependable results homeowners can feel confident about." img="/img/windows.webp" />
+      <nav className="chips" aria-label="Jump to a service"><div className="wrap wide">{SERVICE_DETAILS.map(([t]) => <a key={t} href={`#${slug(t)}`}>{t}</a>)}</div></nav>
+      <section className="pg-sec">
+        <div className="wrap wide">
+          <div className="sd-head"><span className="label">Our Services</span><h2 className="hh-h2" style={{ marginTop: 14 }}>What We Specialize In</h2><p>We provide professional interior and exterior services designed to improve, protect, and upgrade your home with long-lasting results.</p></div>
+          <div className="sd-list">
+            {SERVICE_DETAILS.map(([t, d, inc, cta, img], i) => (
+              <article className={`sd ${i % 2 ? "flip" : ""}`} id={slug(t)} key={t}>
+                <div className="sd-img"><img src={img} alt={t} loading="lazy" /></div>
+                <div className="sd-txt">
+                  <span className="sd-n">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                  <h4>What’s Included</h4>
+                  <ul>{inc.map((x) => <li key={x}><span><Tick /></span>{x}</li>)}</ul>
+                  <button className="btn btn-red" onClick={() => est(t)}>{cta} <Arrow /></button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <WhyGrid />
+      <Faq />
+      <Cta onEstimate={() => est()} />
+    </>
+  );
+}
+
+function ProjectsPage() {
+  return (
+    <>
+      <PageHero label="Recently Completed Projects" title="Recently Completed Projects by VC Builders" sub="Take a look at our latest completed projects across Sacramento and surrounding areas, built with quality craftsmanship and attention to detail." img={U + "Kitchen-Image-3-scaled.jpeg"} />
+      <Projects head={false} />
+      <Faq />
+      <Cta onEstimate={() => est()} />
+    </>
+  );
+}
+
+function ContactPage() {
+  const INFO = [
+    ["Service Area", "Serving Sacramento and surrounding areas", null],
+    ["Email Us", EMAIL, `mailto:${EMAIL}`],
+    ["Phone", PHONE, TEL],
+    ["Business Hours", "Monday – Friday: 8:00 AM – 5:00 PM", null],
+  ];
+  return (
+    <>
+      <PageHero label="Contact VC Builder" title="Request a Free Estimate" sub="Tell us about your window, remodeling, or exterior project and we’ll get back to you with a clear, no-obligation estimate." img="/img/estimate.webp" cta={false} />
+      <section className="pg-sec contact">
+        <div className="wrap wide contact-grid">
+          <div className="contact-info">
+            <span className="label">Get In Touch</span>
+            <h2 className="hh-h2" style={{ margin: "14px 0 28px" }}>Let’s talk about your project.</h2>
+            {INFO.map(([t, v, href]) => <div className="ci" key={t}><h3>{t}</h3>{href ? <a href={href}>{v}</a> : <p>{v}</p>}</div>)}
+            <div className="ft-badges" style={{ marginTop: 24 }}>
+              <div className="ft-lic">Licensed &amp; Insured<b>CA Lic. #972224</b></div>
+              <img className="vet" src={U + "image-1-3.svg"} alt="Veteran owned business" />
+            </div>
+          </div>
+          <div className="contact-form">
+            <span className="label">Contact VC Builder</span>
+            <h2>Tell Us About Your Project</h2>
+            <EstimateForm />
+          </div>
+        </div>
+      </section>
+      <Faq />
+      <Cta onEstimate={() => est()} />
+    </>
+  );
+}
+
+const PRIVACY = [
+  ["1. Information We Collect", "When you submit a form or contact us through our website, we may collect:", ["Full Name", "Phone Number", "Email Address", "Project Address", "Service Requested", "Project Description", "Uploaded Photos (if provided)"], "We only collect information necessary to respond to inquiries and provide services."],
+  ["2. How We Use Your Information", "We use the information you provide to:", ["Respond to inquiries", "Provide estimates", "Communicate about your project", "Schedule consultations", "Improve our services"], "We do not sell, trade, or rent your personal information to third parties."],
+  ["3. Communication", "By submitting your contact information, you consent to being contacted by VC Builder via phone, email, or text message regarding your project inquiry. You may request to stop communications at any time."],
+  ["4. Data Protection", "We take reasonable measures to protect your personal information from unauthorized access, misuse, or disclosure. However, no internet transmission is 100% secure, and we cannot guarantee absolute security."],
+  ["5. Cookies & Website Data", "Our website may use basic cookies or tracking tools to improve user experience and website performance. This data does not identify you personally. You can disable cookies in your browser settings if preferred."],
+  ["6. Third-Party Services", "We may use third-party tools (such as CRM systems or hosting providers) to manage inquiries and website functionality. These services are used solely to help us operate our business efficiently."],
+  ["7. Links to Other Websites", "Our website may contain links to external sites. We are not responsible for the privacy practices of those websites."],
+  ["8. Your Rights", "You may request access to, correction of, or deletion of your personal information by contacting us directly."],
+  ["9. Contact Information", "If you have any questions about this Privacy Policy, please contact: VC Builder, Phone: 916-647-3128, Email: VCBleads@gmail.com"],
+  ["10. Updates to This Policy", "We may update this Privacy Policy periodically. Changes will be posted on this page with an updated effective date."],
+];
+function PrivacyPage() {
+  return (
+    <>
+      <PageHero label="Legal" title="Privacy Policy" cta={false} />
+      <section className="pg-sec">
+        <div className="wrap legal">
+          <p className="legal-date">Effective Date: [Insert Date]</p>
+          <p>VC Builder (“we,” “our,” or “us”) respects your privacy and is committed to protecting the personal information you provide when using our website. This Privacy Policy explains how we collect, use, and protect your information.</p>
+          {PRIVACY.map(([h, p, list, after]) => (
+            <div key={h}><h2>{h}</h2><p>{p}</p>{list && <ul>{list.map((x) => <li key={x}>{x}</li>)}</ul>}{after && <p>{after}</p>}</div>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
+
+function HomePage({ openPop }) {
+  return (
+    <>
+      <Hero onEstimate={openPop} />
+      <About />
+      <Services onEstimate={openPop} />
+      <WhyChoose />
+      <Projects />
+      <Process />
+      <ReviewsFaq />
+      <Cta onEstimate={openPop} />
+    </>
   );
 }
 
@@ -492,15 +733,13 @@ function App() {
   return (
     <>
       <Header onEstimate={openPop} />
-      <main>
-        <Hero onEstimate={openPop} />
-        <About />
-        <Services onEstimate={openPop} />
-        <WhyChoose />
-        <Projects />
-        <Process />
-        <ReviewsFaq />
-        <Cta onEstimate={openPop} />
+      <main className={PATH === "/" ? "" : "inner"}>
+        {PATH === "/about" ? <AboutPage />
+          : PATH === "/services" ? <ServicesPage />
+          : PATH === "/projects" ? <ProjectsPage />
+          : PATH === "/contact" ? <ContactPage />
+          : PATH === "/privacy-policy" ? <PrivacyPage />
+          : <HomePage openPop={openPop} />}
       </main>
       <Footer onEstimate={openPop} />
       <EstimatePopup open={pop} onClose={() => setPop(false)} prefill={prefill} />
