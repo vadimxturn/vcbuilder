@@ -313,7 +313,7 @@ function Projects({ head = true }) {
           <p>Explore completed window installations, kitchen and bathroom remodels, siding upgrades, and exterior repairs handled by VC Builder.</p>
         </div>}
         <div className={`tabs ${head ? "" : "tabs-top"}`} role="tablist" aria-label="Filter projects">
-          {CATS.map((c) => <button key={c} role="tab" aria-selected={cat === c} className={cat === c ? "on" : ""} onClick={() => setCat(c)}>{c === "All" ? "All Projects" : c}</button>)}
+          {CATS.map((c) => <button key={c} role="tab" aria-selected={cat === c} className={cat === c ? "on" : ""} onClick={(e) => { setCat(c); e.currentTarget.closest(".projects").querySelector(".proj-grid").scrollTo({ left: 0 }); }}>{c === "All" ? "All Projects" : c}</button>)}
         </div>
         <div className="proj-grid">
           {list.map(([t, type, d, img]) => (
