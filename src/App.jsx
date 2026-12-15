@@ -248,10 +248,13 @@ const Estimate = () => (<svg viewBox="0 0 32 32" fill="none" stroke="currentColo
 
 function WhyBento() {
   const est = () => window.dispatchEvent(new Event("open-estimate"));
+  const row = useRef(null);
+  const [slide, setSlide] = useState(0);
+  const onScroll = () => { const r = row.current; if (!r) return; const w = r.firstElementChild.offsetWidth + 12; setSlide(Math.round(r.scrollLeft / w)); };
   return (
-    <section className="bento-sec" aria-labelledby="why-h">
+    <section className="bento-sec" aria-label="Why homeowners choose VC Builder">
       <div className="bento">
-        <div className="b-row1">
+        <div className="b-row1" ref={row} onScroll={onScroll}>
           <div className="tile photo" style={{ backgroundImage: "url(/img/windows.webp)", backgroundPosition: "68% center" }}>
             <div className="cap"><h3>{WHY[0][0]}</h3><p>{WHY[0][1]}</p></div>
           </div>
@@ -263,6 +266,7 @@ function WhyBento() {
             <div className="cap"><h3>{WHY[2][0]}</h3><p>{WHY[2][1]}</p></div>
           </div>
         </div>
+        <div className="b-swipe" aria-hidden="true">{[0, 1, 2].map((i) => <i key={i} className={slide === i ? "on" : ""} />)}</div>
         <div className="b-row2">
           <div className="b-col">
             <div className="tile t-brand">

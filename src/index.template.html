@@ -608,6 +608,46 @@ main.inner{padding-top:82px}
   .ps-track{animation:none!important}
   .ps-dup{display:none!important}
 }
+/* ===== bento: mobile redesign ===== */
+@media (max-width:700px){
+  .bento-sec{padding:56px 0 64px}
+  .bento{padding:0;gap:14px}
+  /* photo tiles: swipeable row with peek */
+  .b-row1{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .b-row1::-webkit-scrollbar{display:none}
+  .b-row1 .tile{flex:0 0 82%;min-height:380px;scroll-snap-align:center;order:0!important;grid-column:auto!important}
+  .b-row1 .cap{left:18px;right:18px;bottom:18px}
+  .b-row1 .cap h3{font-size:20px}
+  .b-row1 .cap p{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .b-row1 .chip{top:16px!important;left:16px!important;font-size:12px;padding:8px 11px}
+  .b-row2,.b-col{display:flex!important;flex-direction:column;gap:14px;padding:0 16px}
+  .b-col{padding:0}
+  /* brand tile: one compact row */
+  .t-brand{flex-direction:row!important;align-items:center!important;justify-content:space-between;gap:14px;padding:18px 18px!important;min-height:0!important}
+  .t-brand img.logo{height:46px!important}
+  .t-brand .lic{text-align:right!important}
+  .t-brand .lic b{font-size:14px}
+  .t-brand .lic span{font-size:12px}
+  .t-brand .vet{width:88px!important;margin:6px 0 0 auto!important}
+  /* icons: 4 across, compact */
+  .t-icons{grid-template-columns:repeat(4,minmax(0,1fr))!important;row-gap:0!important;padding:18px 6px!important;min-height:0!important}
+  .t-icons div{gap:8px;padding:0 4px;border-left:1px solid rgba(255,255,255,.22)!important}
+  .t-icons div:first-child{border-left:0!important}
+  .t-icons svg{width:28px;height:28px}
+  .t-icons span{font-size:12px}
+  /* big tile: shorter, content at bottom */
+  .t-big{min-height:420px!important}
+  .t-big::after{background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.05) 80%)!important}
+  .t-big .inner{padding:22px!important;justify-content:flex-end!important}
+  .t-big h3{font-size:30px!important}
+  .t-big p{font-size:15px!important;margin:10px 0 18px!important}
+  .t-big .btn{width:100%;justify-content:center}
+  .t-big .chip{top:16px!important;right:16px!important;font-size:12px;padding:8px 11px}
+  .b-swipe{display:flex;justify-content:center;gap:6px;margin-top:-2px}
+  .b-swipe i{width:6px;height:6px;border-radius:50%;background:#5A5A5A;transition:background-color .2s,width .2s}
+  .b-swipe i.on{background:#fff;width:18px;border-radius:3px}
+}
+@media (min-width:701px){.b-swipe{display:none}}
 </style>
 </head>
 <body>
