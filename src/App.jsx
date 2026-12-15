@@ -397,28 +397,30 @@ function Cta({ onEstimate }) {
 
 function Footer({ onEstimate }) {
   return (
-    <footer className="ft2">
+    <footer className="ft">
       <div className="wrap wide">
-        <div className="ft2-top">
-          <div className="ft2-info">
+        <div className="ft-top">
+          <div className="ft-brand">
+            <img className="ft-logo" src={U + "VC-Builder-Attachment.png"} alt="VC Builder Inc" />
+            <p>Professional window installation, home remodeling, siding, dry rot repair, stucco, and painting services delivered with integrity and precision.</p>
+          </div>
+          <button className="btn btn-red" onClick={onEstimate}>Get a Free Estimate</button>
+        </div>
+        <div className="ft-grid">
+          <div><h4>Our Services</h4><ul className="two">{FOOT_SERVICES.map((s) => <li key={s}><a href="#services">{s}</a></li>)}</ul></div>
+          <div><h4>Quick Links</h4><ul>{FOOT_LINKS.slice(0, 5).map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}</ul></div>
+          <div className="ft-area">
+            <h4>Service Areas</h4>
             <p>Proudly serving homeowners in Sacramento and surrounding communities.</p>
-            <p className="ft2-lic">Licensed &amp; Insured Contractor · CA Lic. #972224</p>
-            <img className="vet" src={U + "image-1-3.svg"} alt="Veteran owned business" />
-          </div>
-          <div className="ft2-cols">
-            <div><h4>Services</h4><ul>{FOOT_SERVICES.slice(0, 5).map((s) => <li key={s}><a href="#services">{s}</a></li>)}</ul></div>
-            <div><h4>&nbsp;</h4><ul>{FOOT_SERVICES.slice(5).map((s) => <li key={s}><a href="#services">{s}</a></li>)}</ul></div>
-            <div><h4>Company</h4><ul>{FOOT_LINKS.slice(0, 5).map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}</ul></div>
+            <div className="ft-badges">
+              <div className="ft-lic">Licensed &amp; Insured<b>CA Lic. #972224</b></div>
+              <img className="vet" src={U + "image-1-3.svg"} alt="Veteran owned business" />
+            </div>
           </div>
         </div>
-        <div className="ft2-nav">
-          <button className="btn btn-red" onClick={onEstimate}>Get a Free Estimate <Arrow /></button>
-          <nav><a href="https://www.facebook.com/vcbuilderinc/" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.yelp.com/biz/vc-builder-citrus-heights-2" target="_blank" rel="noopener noreferrer">Yelp</a><a href="https://www.bbb.org/us/ca/citrus-heights/profile/general-contractor/vc-builder-inc-1156-90053490" target="_blank" rel="noopener noreferrer">BBB</a><a href="https://www.homeadvisor.com/rated.VCBuilderInc.92107452.html" target="_blank" rel="noopener noreferrer">HomeAdvisor</a></nav>
-        </div>
-        <div className="ft2-mark" aria-hidden="true">VC Builder</div>
-        <div className="ft2-bottom">
+        <div className="ft-bottom">
           <span>© {new Date().getFullYear()} VC Builder. All Rights Reserved.</span>
-          <span><a href="https://vcbuilderinc.com/privacy-policy/">Privacy Policy</a> · Website Designed by Foreign Media</span>
+          <nav><a href="https://vcbuilderinc.com/privacy-policy/">Privacy Policy</a><span>Website Designed by Foreign Media</span></nav>
         </div>
       </div>
     </footer>
