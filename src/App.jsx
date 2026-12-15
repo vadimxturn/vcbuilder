@@ -145,7 +145,7 @@ function Header({ onEstimate }) {
 }
 
 function Hero({ onEstimate }) {
-return <><section className="hero" id="top"><div className="hero-copy"><span className="hero-badge"><ShieldSm />Licensed &amp; Insured · <span className="lg-only">CA </span>Lic. #972224</span><h1><span>Sacramento’s Trusted</span> <span>General Contractor</span></h1><p>Windows, siding, dry rot repair, and kitchen &amp; bath remodels, licensed, insured, and on schedule.</p><div className="hero-actions hero-actions-main"><button className="btn btn-red" onClick={onEstimate}><span className="lg-only">Get a </span>Free Estimate <Arrow /></button><a className="btn hero-secondary" href="/projects"><span className="lg-only">View </span>Our Projects</a></div><a className="hero-rating" href="https://share.google/caiqk32CftFehVIKj" target="_blank" rel="noopener noreferrer"><span className="hr-stars" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <Star key={i} />)}</span><span><b>Rated 5/5</b> by <span className="lg-only">Sacramento </span>homeowners</span></a></div></section><section className="platform-strip" aria-label="Find VC Builder on these platforms"><a href="https://share.google/caiqk32CftFehVIKj" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Google"><img src="/img/logos/google.webp" alt="Google" style={{ height: 56 }} loading="lazy" /></a><a href="https://www.yelp.com/biz/vc-builder-citrus-heights-2" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Yelp"><img src="/img/logos/yelp.webp" alt="Yelp" style={{ height: 64 }} loading="lazy" /></a><a href="https://www.bbb.org/us/ca/citrus-heights/profile/general-contractor/vc-builder-inc-1156-90053490" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on BBB"><img src="/img/logos/bbb.webp" alt="BBB" style={{ height: 52 }} loading="lazy" /></a><a href="https://www.facebook.com/vcbuilderinc/" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Facebook"><img src="/img/logos/facebook.webp" alt="Facebook" style={{ height: 58 }} loading="lazy" /></a><a href="https://www.homeadvisor.com/rated.VCBuilderInc.92107452.html" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on HomeAdvisor"><img src="/img/logos/homeadvisor.webp" alt="HomeAdvisor" style={{ height: 34 }} loading="lazy" /></a></section></>;
+return <><section className="hero" id="top"><div className="hero-copy"><span className="hero-badge"><ShieldSm />Licensed &amp; Insured · <span className="lg-only">CA </span>Lic. #972224</span><h1><span>Sacramento’s Trusted</span> <span>General Contractor</span></h1><p>Windows, siding, dry rot repair, and kitchen &amp; bath remodels, licensed, insured, and on schedule.</p><div className="hero-actions hero-actions-main"><button className="btn btn-red" onClick={onEstimate}><span className="lg-only">Get a </span>Free Estimate <Arrow /></button><a className="btn hero-secondary" href="/projects"><span className="lg-only">View </span>Our Projects</a></div><a className="hero-rating" href="https://share.google/caiqk32CftFehVIKj" target="_blank" rel="noopener noreferrer"><span className="hr-stars" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <Star key={i} />)}</span><span><b>Rated 4.8+</b> from 36 <span className="lg-only">homeowner </span>reviews</span></a></div></section><section className="platform-strip" aria-label="Find VC Builder on these platforms"><a href="https://share.google/caiqk32CftFehVIKj" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Google"><img src="/img/logos/google.webp" alt="Google" style={{ height: 56 }} loading="lazy" /></a><a href="https://www.yelp.com/biz/vc-builder-citrus-heights-2" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Yelp"><img src="/img/logos/yelp.webp" alt="Yelp" style={{ height: 64 }} loading="lazy" /></a><a href="https://www.bbb.org/us/ca/citrus-heights/profile/general-contractor/vc-builder-inc-1156-90053490" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on BBB"><img src="/img/logos/bbb.webp" alt="BBB" style={{ height: 52 }} loading="lazy" /></a><a href="https://www.facebook.com/vcbuilderinc/" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Facebook"><img src="/img/logos/facebook.webp" alt="Facebook" style={{ height: 58 }} loading="lazy" /></a><a href="https://www.homeadvisor.com/rated.VCBuilderInc.92107452.html" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on HomeAdvisor"><img src="/img/logos/homeadvisor.webp" alt="HomeAdvisor" style={{ height: 34 }} loading="lazy" /></a></section></>;
 }
 
 function About() {
@@ -341,12 +341,13 @@ function Process() {
 /* Paste real reviews here (copy from Google/Yelp). Leave empty to show platform cards.
    Example: ["Maria G.", "Folsom", "Google", 5, "Review text..."] */
 const REVIEWS = [];
+// Ratings checked on each public profile, Dec 14 2026. Update when they change.
 const PLATFORMS = [
-  ["Google", "google", "https://share.google/caiqk32CftFehVIKj", 46],
-  ["Yelp", "yelp", "https://www.yelp.com/biz/vc-builder-citrus-heights-2", 52],
-  ["Facebook", "facebook", "https://www.facebook.com/vcbuilderinc/", 46],
-  ["BBB", "bbb", "https://www.bbb.org/us/ca/citrus-heights/profile/general-contractor/vc-builder-inc-1156-90053490", 44],
-  ["HomeAdvisor", "homeadvisor", "https://www.homeadvisor.com/rated.VCBuilderInc.92107452.html", 28],
+  ["Google", "google", "https://share.google/caiqk32CftFehVIKj", 46, "5.0", "3 reviews"],
+  ["Yelp", "yelp", "https://www.yelp.com/biz/vc-builder-citrus-heights-2", 52, "4.8", "26 reviews"],
+  ["Facebook", "facebook", "https://www.facebook.com/vcbuilderinc/", 46, "5.0", "3 reviews"],
+  ["HomeAdvisor", "homeadvisor", "https://www.homeadvisor.com/rated.VCBuilderInc.92107452.html", 28, "4.9", "4 reviews"],
+  ["BBB", "bbb", "https://www.bbb.org/us/ca/citrus-heights/profile/general-contractor/vc-builder-inc-1156-90053490", 44, null, "Accredited since 2020"],
 ];
 const Star = () => (<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z" /></svg>);
 function ReviewSlider() {
@@ -367,9 +368,10 @@ function ReviewSlider() {
                 <figcaption><b>{name}</b><span>{city} · via {src}</span></figcaption>
               </figure>
             ))
-          : PLATFORMS.map(([n, f, href, h]) => (
+          : PLATFORMS.map(([n, f, href, h, score, count]) => (
               <a className="rv-card rv-plat" key={n} href={href} target="_blank" rel="noopener noreferrer">
                 <img src={`/img/logos/${f}.webp`} alt={n} style={{ height: h }} loading="lazy" />
+                <div className="rv-score">{score ? <><b>{score}</b><span className="rv-stars" aria-label={`${score} out of 5 stars`}>{[0, 1, 2, 3, 4].map((i) => <Star key={i} />)}</span></> : <b className="rv-acc">Accredited</b>}<span className="rv-count">{count}</span></div>
                 <p>See what homeowners say about VC Builder on {n}.</p>
                 <span className="rv-link">Read reviews on {n} <Arrow /></span>
               </a>
