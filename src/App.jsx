@@ -144,8 +144,24 @@ function Header({ onEstimate }) {
   );
 }
 
+
+const STRIP = [["Google", "google", 56], ["Yelp", "yelp", 64], ["BBB", "bbb", 52], ["Facebook", "facebook", 58], ["HomeAdvisor", "homeadvisor", 34]];
+function LogoStrip() {
+  const link = (n) => PLATFORMS.find((p) => p[0] === n)[2];
+  const items = (dup) => STRIP.map(([n, f, h]) => (
+    <a key={n + (dup ? "-d" : "")} className={dup ? "ps-dup" : ""} href={link(n)} target="_blank" rel="noopener noreferrer" aria-label={`VC Builder on ${n}`} aria-hidden={dup || undefined} tabIndex={dup ? -1 : undefined}>
+      <img src={`/img/logos/${f}.webp`} alt={dup ? "" : n} style={{ height: h }} loading="lazy" />
+    </a>
+  ));
+  return (
+    <section className="platform-strip" aria-label="Find VC Builder on these platforms">
+      <div className="ps-track">{items(false)}{items(true)}</div>
+    </section>
+  );
+}
+
 function Hero({ onEstimate }) {
-return <><section className="hero" id="top"><div className="hero-copy"><span className="hero-badge"><ShieldSm />Licensed &amp; Insured · <span className="lg-only">CA </span>Lic. #972224</span><h1><span>Sacramento’s Trusted</span> <span>General Contractor</span></h1><p>Windows, siding, dry rot repair, and kitchen &amp; bath remodels, licensed, insured, and on schedule.</p><div className="hero-actions hero-actions-main"><button className="btn btn-red" onClick={onEstimate}><span className="lg-only">Get a </span>Free Estimate <Arrow /></button><a className="btn hero-secondary" href="/projects"><span className="lg-only">View </span>Our Projects</a></div><a className="hero-rating" href="https://share.google/caiqk32CftFehVIKj" target="_blank" rel="noopener noreferrer"><span className="hr-stars" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <Star key={i} />)}</span><span><b>Rated 4.8+</b> from 36 <span className="lg-only">homeowner </span>reviews</span></a></div></section><section className="platform-strip" aria-label="Find VC Builder on these platforms"><a href="https://share.google/caiqk32CftFehVIKj" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Google"><img src="/img/logos/google.webp" alt="Google" style={{ height: 56 }} loading="lazy" /></a><a href="https://www.yelp.com/biz/vc-builder-citrus-heights-2" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Yelp"><img src="/img/logos/yelp.webp" alt="Yelp" style={{ height: 64 }} loading="lazy" /></a><a href="https://www.bbb.org/us/ca/citrus-heights/profile/general-contractor/vc-builder-inc-1156-90053490" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on BBB"><img src="/img/logos/bbb.webp" alt="BBB" style={{ height: 52 }} loading="lazy" /></a><a href="https://www.facebook.com/vcbuilderinc/" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on Facebook"><img src="/img/logos/facebook.webp" alt="Facebook" style={{ height: 58 }} loading="lazy" /></a><a href="https://www.homeadvisor.com/rated.VCBuilderInc.92107452.html" target="_blank" rel="noopener noreferrer" aria-label="VC Builder on HomeAdvisor"><img src="/img/logos/homeadvisor.webp" alt="HomeAdvisor" style={{ height: 34 }} loading="lazy" /></a></section></>;
+return <><section className="hero" id="top"><div className="hero-copy"><span className="hero-badge"><ShieldSm />Licensed &amp; Insured · <span className="lg-only">CA </span>Lic. #972224</span><h1><span>Sacramento’s Trusted</span> <span>General Contractor</span></h1><p>Windows, siding, dry rot repair, and kitchen &amp; bath remodels, licensed, insured, and on schedule.</p><div className="hero-actions hero-actions-main"><button className="btn btn-red" onClick={onEstimate}><span className="lg-only">Get a </span>Free Estimate <Arrow /></button><a className="btn hero-secondary" href="/projects"><span className="lg-only">View </span>Our Projects</a></div><a className="hero-rating" href="https://share.google/caiqk32CftFehVIKj" target="_blank" rel="noopener noreferrer"><span className="hr-stars" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <Star key={i} />)}</span><span><b>Rated 4.8+</b> from 36 <span className="lg-only">homeowner </span>reviews</span></a></div></section><LogoStrip /></>;
 }
 
 function About() {
