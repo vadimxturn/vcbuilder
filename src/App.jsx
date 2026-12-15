@@ -329,15 +329,38 @@ function Projects({ head = true }) {
 }
 
 function Process() {
+  const ref = useRef(null);
+  const [prog, setProg] = useState({ p: 0, active: -1 });
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const mq = window.matchMedia("(max-width:700px)");
+    let raf = 0;
+    const calc = () => {
+      raf = 0;
+      if (!mq.matches) return;
+      const r = el.getBoundingClientRect();
+      const mid = window.innerHeight * 0.6;
+      const p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+      const nums = [...el.querySelectorAll(".num")].map((n) => n.getBoundingClientRect().top + n.offsetHeight / 2 - r.top);
+      const fillPx = p * r.height;
+      setProg({ p, active: nums.filter((y) => y <= fillPx).length - 1 });
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(calc); };
+    calc();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
+  }, []);
   return (
     <section className="process">
       <div className="wrap wide">
         <h2 className="label">Process</h2>
         <h2 className="big">How We Work</h2>
         <p className="sub">We make every project clear, organized, and stress-free from consultation to final walkthrough.</p>
-        <div className="steps">
-          {STEPS.map(([n, img, rows, t, d]) => (
-            <div className="step" key={n}>
+        <div className="steps" ref={ref} style={{ "--p": prog.p }}>
+          <span className="steps-line" aria-hidden="true"><i /></span>
+          {STEPS.map(([n, img, rows, t, d], k) => (
+            <div className={`step ${k <= prog.active ? "reached" : ""}`} key={n}>
               <span className="num">{n}</span>
               <div className="step-img" style={{ backgroundImage: `url(${U + img})` }}>
                 <div className="chk">
@@ -488,40 +511,94 @@ function Footer({ onEstimate }) {
   );
 }
 
+const FORM_SERVICES = [
+  ["windows", "Windows & Doors"], ["kitchen", "Kitchen Remodel"], ["bath", "Bathroom Remodel"], ["shower", "Shower Glass Doors"],
+  ["siding", "Siding & Stucco"], ["dryrot", "Dry Rot Repair"], ["paint", "Painting"], ["trust3", "Something Else"],
+];
+const FORM_TIMES = ["As soon as possible", "Within 1–3 months", "3+ months out", "Just planning / getting prices"];
+const STEP_TITLES = ["What do you need help with?", "When would you like to start?", "Tell us about the project", "Where should we send your estimate?"];
+
 function EstimateForm({ prefill }) {
-  const [v, setV] = useState({ name: "", email: "", phone: "", city: "", scope: "" });
+  const blank = { service: "", timeline: "", city: "", scope: "", name: "", phone: "", email: "" };
+  const [v, setV] = useState(blank);
+  const [step, setStep] = useState(0);
   const [state, setState] = useState("idle");
+  const box = useRef(null);
   useEffect(() => {
     if (!prefill) return;
-    const bits = [prefill.service && `Service: ${prefill.service}`, prefill.timeline && `Timeline: ${prefill.timeline}`].filter(Boolean).join("\n");
-    setV((x) => ({ ...x, city: prefill.city || x.city, scope: bits ? bits + "\n\n" : x.scope }));
+    const match = prefill.service && (FORM_SERVICES.find(([, l]) => prefill.service.toLowerCase().includes(l.split(" ")[0].toLowerCase())) || null);
+    setV((x) => ({ ...x, service: match ? match[1] : prefill.service || x.service, city: prefill.city || x.city }));
+    setStep(prefill.service ? 1 : 0);
+    setState("idle");
   }, [prefill]);
+  useEffect(() => { box.current?.querySelector("button.opt.on, input, textarea, button.opt")?.focus({ preventScroll: true }); }, [step]);
   const set = (k) => (e) => setV({ ...v, [k]: e.target.value });
+  const pick = (k, val) => { setV({ ...v, [k]: val }); setTimeout(() => setStep((s) => s + 1), 160); };
   const submit = async (e) => {
     e.preventDefault();
+    if (step < 3) { setStep(step + 1); return; }
     setState("sending");
     // TODO: connect to your form backend / GoHighLevel webhook, e.g.
     // await fetch("https://services.leadconnectorhq.com/hooks/XXXX", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(v) });
-    await new Promise((r) => setTimeout(r, 600));
+    await new Promise((r) => setTimeout(r, 700));
     setState("sent");
   };
+  if (state === "sent") {
+    return (
+      <div className="ms ms-done" role="status">
+        <span className="ms-check"><Tick /></span>
+        <h3>Thanks{v.name ? `, ${v.name.split(" ")[0]}` : ""}! We got your request.</h3>
+        <p>We’ll reach out to schedule your free estimate. Need us sooner? Call <a href={TEL}>{PHONE}</a>.</p>
+        <button type="button" className="ms-link" onClick={() => { setV(blank); setStep(0); setState("idle"); }}>Start another request</button>
+      </div>
+    );
+  }
   return (
-    <form className="est-form" onSubmit={submit}>
-      {state === "sent" ? (
-        <p className="msg" role="status">Thank you! Your request has been sent. We’ll be in touch shortly.</p>
-      ) : (
-        <>
-          <input placeholder="Full name" aria-label="Full name" value={v.name} onChange={set("name")} autoComplete="name" />
-          <input type="email" placeholder="Email address" aria-label="Email address" required value={v.email} onChange={set("email")} autoComplete="email" />
-          <input type="tel" placeholder="Phone number" aria-label="Phone number" required value={v.phone} onChange={set("phone")} autoComplete="tel" />
-          <input placeholder="Project City" aria-label="Project city" value={v.city} onChange={set("city")} />
-          <div className="full">
-            <label>Tell Us About Your Project <span>*</span>
-              <textarea placeholder="Project idea/scope" required value={v.scope} onChange={set("scope")} />
-            </label>
+    <form className="ms" onSubmit={submit} ref={box} noValidate={step < 3}>
+      <div className="ms-top">
+        <span>Step {step + 1} of 4</span>
+        {step > 0 && <button type="button" className="ms-back" onClick={() => setStep(step - 1)}><Arrow /> Back</button>}
+      </div>
+      <div className="ms-bar"><i style={{ width: `${((step + 1) / 4) * 100}%` }} /></div>
+      <h3 className="ms-q">{STEP_TITLES[step]}</h3>
+      {step === 0 && (
+        <div className="ms-grid">
+          {FORM_SERVICES.map(([ic, l]) => (
+            <button type="button" key={l} className={`opt ${v.service === l ? "on" : ""}`} onClick={() => pick("service", l)} aria-pressed={v.service === l}>
+              <Icon name={ic} /><span>{l}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {step === 1 && (
+        <div className="ms-list">
+          {FORM_TIMES.map((t) => (
+            <button type="button" key={t} className={`opt row ${v.timeline === t ? "on" : ""}`} onClick={() => pick("timeline", t)} aria-pressed={v.timeline === t}>
+              <span>{t}</span><Arrow />
+            </button>
+          ))}
+        </div>
+      )}
+      {step === 2 && (
+        <div className="ms-fields">
+          <label>Project city<input placeholder="e.g. Folsom" value={v.city} onChange={set("city")} autoComplete="address-level2" /></label>
+          <label>Project details <em>(optional)</em><textarea placeholder={`Tell us about your ${v.service ? v.service.toLowerCase() : "project"}…`} value={v.scope} onChange={set("scope")} /></label>
+          <button className="submit">Continue <Arrow /></button>
+        </div>
+      )}
+      {step === 3 && (
+        <div className="ms-fields">
+          <label>Full name<input required value={v.name} onChange={set("name")} autoComplete="name" /></label>
+          <div className="ms-two">
+            <label>Phone<input type="tel" required value={v.phone} onChange={set("phone")} autoComplete="tel" /></label>
+            <label>Email<input type="email" required value={v.email} onChange={set("email")} autoComplete="email" /></label>
           </div>
-          <button className="submit" disabled={state === "sending"}>{state === "sending" ? "Sending..." : "Get a Free Estimate"}</button>
-        </>
+          <button className="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Get My Free Estimate"}</button>
+          <p className="ms-note">No spam. We only use this to contact you about your project.</p>
+        </div>
+      )}
+      {(v.service || v.timeline) && step > 0 && (
+        <p className="ms-sum">{[v.service, step > 1 && v.timeline].filter(Boolean).join(" · ")}</p>
       )}
     </form>
   );
